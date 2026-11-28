@@ -1,0 +1,22 @@
+# FT4: 1500 training examples
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit   # 4-bit base = QLoRA
+train: true
+data: data/final_n1500          # subset made by src.format_mlx --subsets
+fine_tune_type: lora
+num_layers: 16                  # how many top layers get LoRA adapters
+batch_size: 4
+iters: 750
+learning_rate: 1e-4
+max_seq_length: 256
+mask_prompt: true               # learn only from the assistant's JSON
+grad_checkpoint: false          # set true if you run out of memory
+steps_per_report: 25
+steps_per_eval: 100
+val_batches: 25
+save_every: 100
+adapter_path: adapters/q15b_r8_n1500
+seed: 42
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05

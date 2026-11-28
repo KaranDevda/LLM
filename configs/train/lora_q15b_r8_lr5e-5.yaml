@@ -1,0 +1,22 @@
+# FT2: learning rate 5e-5
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit   # 4-bit base = QLoRA
+train: true
+data: data/final                # contains train.jsonl and valid.jsonl
+fine_tune_type: lora
+num_layers: 16                  # how many top layers get LoRA adapters
+batch_size: 4
+iters: 1500                     # ~2 epochs over 3,000 examples
+learning_rate: 5e-5
+max_seq_length: 256
+mask_prompt: true               # learn only from the assistant's JSON
+grad_checkpoint: false          # set true if you run out of memory
+steps_per_report: 25
+steps_per_eval: 100
+val_batches: 25
+save_every: 100
+adapter_path: adapters/q15b_r8_lr5e-5
+seed: 42
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05

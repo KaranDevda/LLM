@@ -1,0 +1,8 @@
+{
+  "_note": "Fill these from Anthropic's current pricing page before reporting cost. Left null on purpose: evaluate.py reports cost as null (never a guess) until every field for a model is set.",
+  "usd_to_inr": null,
+  "models": {
+    "claude-haiku-5-5": {"input_per_mtok_usd": null, "output_per_mtok_usd": null},
+    "claude-sonnet-5-5": {"input_per_mtok_usd": null, "output_per_mtok_usd": null}
+  }
+}

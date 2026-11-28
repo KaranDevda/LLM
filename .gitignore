@@ -1,0 +1,15 @@
+adapters/*
+!adapters/.gitkeep
+models/*
+!models/.gitkeep
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.huggingface/
+*.safetensors
+*.gguf
+data/final_n*/
+data/review/*.jsonl
