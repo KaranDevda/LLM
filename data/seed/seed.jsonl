@@ -1,0 +1,60 @@
+{"text": "bhaiya mera order kab tak aayega order number 45821", "intent": "order_status", "slots": {"order_id": "45821"}, "language": "hinglish"}
+{"text": "mera order abhi tak nahi pahuncha kitne din aur lagenge", "intent": "order_status", "slots": {}, "language": "hinglish"}
+{"text": "मेरा ऑर्डर कहाँ तक पहुँचा है", "intent": "order_status", "slots": {}, "language": "hindi"}
+{"text": "where is my order OD 7731 it said delivery by yesterday", "intent": "order_status", "slots": {"order_id": "OD 7731", "time_reference": "yesterday"}, "language": "english"}
+{"text": "haan ji order track karna hai kal shaam tak aana tha", "intent": "order_status", "slots": {"time_reference": "kal shaam"}, "language": "hinglish"}
+{"text": "mujhe ye order cancel karna hai order id 99120", "intent": "cancel_order", "slots": {"order_id": "99120"}, "language": "hinglish"}
+{"text": "matlab maine galti se order kar diya cancel kar do please", "intent": "cancel_order", "slots": {}, "language": "hinglish"}
+{"text": "मुझे अपना ऑर्डर कैंसिल करना है", "intent": "cancel_order", "slots": {}, "language": "hindi"}
+{"text": "please cancel my order I changed my mind", "intent": "cancel_order", "slots": {}, "language": "english"}
+{"text": "nhi chahiye bhaiya order cancel kardo abhi OD 4410", "intent": "cancel_order", "slots": {"order_id": "OD 4410"}, "language": "hinglish"}
+{"text": "refund abhi tak nahi aaya paanch sau rupaye the", "intent": "refund_status", "slots": {"amount": 500}, "language": "hinglish"}
+{"text": "mera refund kab tak milega order 31877 ka", "intent": "refund_status", "slots": {"order_id": "31877"}, "language": "hinglish"}
+{"text": "मेरा रिफंड अभी तक नहीं आया", "intent": "refund_status", "slots": {}, "language": "hindi"}
+{"text": "i returned the item last week still waiting for my refund of 1200 rupees", "intent": "refund_status", "slots": {"amount": 1200, "time_reference": "last week"}, "language": "english"}
+{"text": "refund ka status batao na upi se payment kiya tha", "intent": "refund_status", "slots": {"payment_method": "upi"}, "language": "hinglish"}
+{"text": "product kharab hai wapas karna hai", "intent": "return_request", "slots": {}, "language": "hinglish"}
+{"text": "bhaiya jo shirt bheji wo size mein chhoti hai return karni hai order 56002", "intent": "return_request", "slots": {"order_id": "56002"}, "language": "hinglish"}
+{"text": "मुझे ये सामान वापस करना है खराब निकला", "intent": "return_request", "slots": {}, "language": "hindi"}
+{"text": "i received a broken phone i want to return it", "intent": "return_request", "slots": {}, "language": "english"}
+{"text": "galat product aa gaya hai replace ya return kuch karo", "intent": "return_request", "slots": {}, "language": "hinglish"}
+{"text": "bhaiya mera payment kat gaya par order confirm nahi hua order number 45821", "intent": "payment_issue", "slots": {"order_id": "45821"}, "language": "hinglish"}
+{"text": "upi se do hazaar kat gaye lekin order failed dikha raha hai", "intent": "payment_issue", "slots": {"amount": 2000, "payment_method": "upi"}, "language": "hinglish"}
+{"text": "मेरे कार्ड से पैसे कट गए पर ऑर्डर नहीं हुआ", "intent": "payment_issue", "slots": {"payment_method": "card"}, "language": "hindi"}
+{"text": "money got debited twice from my card for one order", "intent": "payment_issue", "slots": {"payment_method": "card"}, "language": "english"}
+{"text": "payment fail ho gaya aur paisa account se kat gaya netbanking se kiya tha", "intent": "payment_issue", "slots": {"payment_method": "netbanking"}, "language": "hinglish"}
+{"text": "delivery boy ne bahut badtameezi ki", "intent": "complaint", "slots": {}, "language": "hinglish"}
+{"text": "ये कितनी बकवास सर्विस है हर बार देर से डिलीवरी करते हो", "intent": "complaint", "slots": {}, "language": "hindi"}
+{"text": "this is the worst service i have ever seen i am very angry", "intent": "complaint", "slots": {}, "language": "english"}
+{"text": "teen din se wait kar raha hu koi sunta hi nahi hai bahut bura service", "intent": "complaint", "slots": {"time_reference": "teen din"}, "language": "hinglish"}
+{"text": "packet khula hua tha aur delivery wale ne upar se dhamki di shikayat karni hai", "intent": "complaint", "slots": {}, "language": "hinglish"}
+{"text": "kisi insaan se baat karao", "intent": "talk_to_human", "slots": {}, "language": "hinglish"}
+{"text": "मुझे किसी एजेंट से बात करनी है", "intent": "talk_to_human", "slots": {}, "language": "hindi"}
+{"text": "let me talk to a real person not a bot", "intent": "talk_to_human", "slots": {}, "language": "english"}
+{"text": "bhaiya manager se baat karwa do please", "intent": "talk_to_human", "slots": {}, "language": "hinglish"}
+{"text": "bot nhi chahiye human ko do phone", "intent": "talk_to_human", "slots": {}, "language": "hinglish"}
+{"text": "address change karna hai", "intent": "update_details", "slots": {}, "language": "hinglish"}
+{"text": "mera phone number galat likha hai usse badalna hai order 70815", "intent": "update_details", "slots": {"order_id": "70815"}, "language": "hinglish"}
+{"text": "मुझे डिलीवरी का पता बदलना है", "intent": "update_details", "slots": {}, "language": "hindi"}
+{"text": "i want to update my delivery address before it ships", "intent": "update_details", "slots": {}, "language": "english"}
+{"text": "email id update karni hai purani wali band ho gayi", "intent": "update_details", "slots": {}, "language": "hinglish"}
+{"text": "ye phone 5G hai kya", "intent": "product_query", "slots": {}, "language": "hinglish"}
+{"text": "is shirt ka size chart kya hai medium mein fit hoga", "intent": "product_query", "slots": {}, "language": "hinglish"}
+{"text": "क्या ये मिक्सर वारंटी के साथ आता है", "intent": "product_query", "slots": {}, "language": "hindi"}
+{"text": "is this laptop available in black and does it support cod", "intent": "product_query", "slots": {"payment_method": "cod"}, "language": "english"}
+{"text": "bhaiya ye wala kurta stock mein hai kya", "intent": "product_query", "slots": {}, "language": "hinglish"}
+{"text": "baad mein call karna 6 baje", "intent": "callback_request", "slots": {"time_reference": "6 baje"}, "language": "hinglish"}
+{"text": "abhi busy hu kal shaam ko call back karo", "intent": "callback_request", "slots": {"time_reference": "kal shaam"}, "language": "hinglish"}
+{"text": "मुझे शाम को फोन कर लीजिए अभी बात नहीं कर सकता", "intent": "callback_request", "slots": {"time_reference": "शाम को"}, "language": "hindi"}
+{"text": "can you call me back tomorrow morning", "intent": "callback_request", "slots": {"time_reference": "tomorrow morning"}, "language": "english"}
+{"text": "abhi time nahi hai do ghante baad phone karna", "intent": "callback_request", "slots": {"time_reference": "do ghante baad"}, "language": "hinglish"}
+{"text": "hello haan ji bolo", "intent": "greeting_smalltalk", "slots": {}, "language": "hinglish"}
+{"text": "namaste kaise ho aap", "intent": "greeting_smalltalk", "slots": {}, "language": "hinglish"}
+{"text": "हेलो जी नमस्ते", "intent": "greeting_smalltalk", "slots": {}, "language": "hindi"}
+{"text": "hi good morning", "intent": "greeting_smalltalk", "slots": {}, "language": "english"}
+{"text": "haan ji bhaiya sun raha hu bolo", "intent": "greeting_smalltalk", "slots": {}, "language": "hinglish"}
+{"text": "aaj mausam kaisa hai", "intent": "out_of_scope", "slots": {}, "language": "hinglish"}
+{"text": "आज क्रिकेट मैच का स्कोर क्या है", "intent": "out_of_scope", "slots": {}, "language": "hindi"}
+{"text": "what is the capital of australia", "intent": "out_of_scope", "slots": {}, "language": "english"}
+{"text": "bhaiya mujhe ek achha sa restaurant batao paas mein", "intent": "out_of_scope", "slots": {}, "language": "hinglish"}
+{"text": "mera bijli ka bill kitna aaya hai", "intent": "out_of_scope", "slots": {}, "language": "hinglish"}

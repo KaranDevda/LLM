@@ -1,0 +1,28 @@
+[project]
+name = "samjho"
+version = "0.1.0"
+description = "Fine-tune a small LLM (MLX LoRA) for Hinglish call intent + slot extraction"
+requires-python = ">=3.12"
+dependencies = [
+    "mlx-lm",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "pydantic>=2",
+    "anthropic",
+    "matplotlib",
+    "fastapi",
+    "uvicorn",
+    "huggingface_hub",
+    "pyyaml",
+    "httpx",
+    "python-dotenv",
+    "psutil",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
