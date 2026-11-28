@@ -1,0 +1,22 @@
+# DEMO: quick run on the 48-example starter seed so the local server returns JSON. Not a result.
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit   # 4-bit base = QLoRA
+train: true
+data: data/final                # contains train.jsonl and valid.jsonl
+fine_tune_type: lora
+num_layers: 16                  # how many top layers get LoRA adapters
+batch_size: 4
+iters: 150
+learning_rate: 1e-4
+max_seq_length: 256
+mask_prompt: true               # learn only from the assistant's JSON
+grad_checkpoint: false          # set true if you run out of memory
+steps_per_report: 25
+steps_per_eval: 50
+val_batches: 3
+save_every: 50
+adapter_path: adapters/demo_q15b_seed
+seed: 42
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05

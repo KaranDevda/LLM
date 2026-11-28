@@ -1,0 +1,35 @@
+{
+  "before": 60,
+  "after_dedupe": 60,
+  "dedupe_dropped": {},
+  "leak_removed": 0,
+  "leak_check_clean": true,
+  "per_intent": {
+    "order_status": 5,
+    "cancel_order": 5,
+    "refund_status": 5,
+    "return_request": 5,
+    "payment_issue": 5,
+    "complaint": 5,
+    "talk_to_human": 5,
+    "update_details": 5,
+    "product_query": 5,
+    "callback_request": 5,
+    "greeting_smalltalk": 5,
+    "out_of_scope": 5
+  },
+  "intents_below_min_for_train": {
+    "order_status": 5,
+    "cancel_order": 5,
+    "refund_status": 5,
+    "return_request": 5,
+    "payment_issue": 5,
+    "complaint": 5,
+    "talk_to_human": 5,
+    "update_details": 5,
+    "product_query": 5,
+    "callback_request": 5,
+    "greeting_smalltalk": 5,
+    "out_of_scope": 5
+  }
+}
