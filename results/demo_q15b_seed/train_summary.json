@@ -1,0 +1,15 @@
+{
+  "run": "demo_q15b_seed",
+  "config": "configs/train/demo_q15b_seed.yaml",
+  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "iters": 150,
+  "best_val_iter": null,
+  "best_val_loss": null,
+  "final_train_loss": null,
+  "final_val_loss": null,
+  "peak_mem_gb": null,
+  "avg_tokens_per_sec": null,
+  "train_time_s": 194.9,
+  "best_adapter_dir": "adapters/demo_q15b_seed/best",
+  "checkpoint_note": "final adapter (it is the best by val loss)"
+}
