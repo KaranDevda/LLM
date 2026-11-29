@@ -1,0 +1,5 @@
+{"id": "c7eebcd31b", "text": "order 31877 ka refund kab milega", "intent": "refund_status", "slots": {"order_id": "31877", "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "eb4131a7d4", "text": "kaun hai refund ka", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "d9f9bc7efe", "text": "munna ka order kab aayega refund kab milega", "intent": "refund_status", "slots": {"order_id": "munna", "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "e38c1a3500", "text": "return request hai refund kab milega", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "c5eaad9712", "text": "munna ka refund kab milega", "intent": "refund_status", "slots": {"order_id": "munna", "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}

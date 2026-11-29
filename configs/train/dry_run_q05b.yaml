@@ -12,7 +12,7 @@ mask_prompt: true               # learn only from the assistant's JSON
 grad_checkpoint: false          # set true if you run out of memory
 steps_per_report: 25
 steps_per_eval: 50
-val_batches: 25
+val_batches: 8
 save_every: 50
 adapter_path: adapters/dry_q05b
 seed: 42

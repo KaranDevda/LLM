@@ -55,12 +55,22 @@ def main() -> None:
     ap.add_argument("--valid-frac", type=float, default=0.12)
     ap.add_argument("--subsets", type=int, nargs="*", default=[])
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--max-per-intent", type=int, default=0, help="cap train examples per intent (0 = no cap) to limit class imbalance")
     args = ap.parse_args()
 
     if TEST_PATH.exists():
         verify_test_frozen()
     pool = read_jsonl(args.pool)
     train, valid = stratified_split(pool, args.valid_frac, args.seed)
+    if args.max_per_intent:
+        seen: dict[str, int] = defaultdict(int)
+        capped = []
+        for r in train:  # train is already shuffled, so the cap drops a random subset
+            seen[r["intent"]] += 1
+            if seen[r["intent"]] <= args.max_per_intent:
+                capped.append(r)
+        print(f"capped train {len(train)} -> {len(capped)} (max {args.max_per_intent} per intent)")
+        train = capped
     out = ROOT / "data/final"
     write_jsonl(out / "train.jsonl", to_chat(train))
     write_jsonl(out / "valid.jsonl", to_chat(valid))

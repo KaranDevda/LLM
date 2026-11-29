@@ -1,0 +1,2 @@
+{"id": "1834b8cd2d", "text": "ordr kab tak kat gaya?", "intent": "payment_issue", "slots": {"order_id": null, "amount": null, "payment_method": "card", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "670d9fae59", "text": "ordr confirm nahi hua, order fail", "intent": "payment_issue", "slots": {"order_id": null, "amount": null, "payment_method": "upi", "time_reference": null}, "language": "hinglish", "source": "synthetic"}

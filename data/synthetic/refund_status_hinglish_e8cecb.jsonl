@@ -1,0 +1,5 @@
+{"id": "fa5c815db2", "text": "refund kab tak milega haan?", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "df393e57c0", "text": "31877 ka refund kab milega aaj bhi", "intent": "refund_status", "slots": {"order_id": "31877", "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "2664f3056f", "text": "refund nahi aaya upi se", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": "upi", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "cc8b133118", "text": "refund kab aayega 6 baje", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}
+{"id": "fae5074b70", "text": "refund nahi aaya call karo", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

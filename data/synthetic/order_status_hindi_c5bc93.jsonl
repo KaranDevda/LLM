@@ -1,0 +1,5 @@
+{"id": "17e0e4cd78", "text": "तुम्हारा ऑर्डर यहाँ तक नहीं पहुँचा है", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "0aa5c63e4e", "text": "दुकान तुम्हारा ऑर्डर कहाँ तक पहुँचा है", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "78dc3832f4", "text": "तुम्हारा ऑर्डर यहाँ तक नहीं पहुँचा है ऐसा तो", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "17e0e4cd78", "text": "तुम्हारा ऑर्डर यहाँ तक नहीं पहुँचा है", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "f596fb7691", "text": "क्या ऑर्डर यहाँ तक नहीं पहुँचेगा?", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
