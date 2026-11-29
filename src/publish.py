@@ -48,10 +48,11 @@ task_categories: [text-classification]
 # Samjho call-intent dataset
 
 Utterances for 12 customer-support intents, mixed Hinglish (Roman), Hindi (Devanagari) and English.
-**How it was made:** hand-written seed examples + examples generated with Claude (Sonnet) using persona/mood/noise controls,
-cleaned (schema validation, exact + near-duplicate removal at char-3-gram Jaccard > 0.9), blind re-labelled by a second model (Haiku)
-with every disagreement reviewed by a human, and leak-checked against a frozen hand-verified test set (not included here).
-Check Anthropic's usage terms on using model outputs as training data before reusing this commercially.
+**How it was made:** ~200 hand-written seed examples (written by an AI assistant, labelled against `docs/label_guide.md`) plus examples
+generated locally with Qwen2.5-3B-Instruct (4-bit, MLX) using persona/mood/noise controls, schema-validated, with slot values required to
+appear in the text, exact + near-duplicate removal (char-3-gram Jaccard > 0.9), blind re-labelling by Qwen2.5-7B-Instruct where every
+disagreement (42%) was dropped automatically (model-vs-model agreement, **not human review**), and a leak check against the frozen
+test set (not included here). Small: 338 train / 48 validation. Five intents have seed examples only. No real caller data.
 """
 
 
@@ -69,7 +70,7 @@ def main() -> None:
     comp = ROOT / "results/comparison.md"
     comparison = comp.read_text() if comp.exists() else "(run `make compare` first)"
     (stage / "model").mkdir(parents=True, exist_ok=True)
-    (stage / "model/README.md").write_text(MODEL_CARD.format(base=args.base, user=args.user, comparison=comparison, data_note="see the dataset repo"), encoding="utf-8")
+    (stage / "model/README.md").write_text(MODEL_CARD.format(base=args.base, user=args.user, comparison=comparison, data_note="338 train / 48 valid: AI-written seeds + locally generated (Qwen2.5-3B) examples, label-checked by Qwen2.5-7B; see the dataset repo. No real caller data."), encoding="utf-8")
     (stage / "dataset").mkdir(parents=True, exist_ok=True)
     (stage / "dataset/README.md").write_text(DATA_CARD, encoding="utf-8")
     for name in ("train", "valid"):
