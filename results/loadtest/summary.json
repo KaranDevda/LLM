@@ -1,0 +1,19 @@
+{
+  "n": 500,
+  "concurrency": 1,
+  "client_latency_ms": {
+    "p50": 496.39004151686095,
+    "p95": 544.6570205429452,
+    "mean": 496.9925733177806
+  },
+  "server_latency_ms_p50": 495.2,
+  "throughput_rps": 2.0119999010722256,
+  "fallbacks": 10,
+  "server": {
+    "model": "models/samjho-1.5b",
+    "adapter": null,
+    "chat_model": null,
+    "max_rss_mb": 1251.0,
+    "mlx_peak_gb": 1.079
+  }
+}
