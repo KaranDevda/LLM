@@ -115,6 +115,19 @@ Reply with ONLY a JSON array of {len(specs)} objects: {{"text": str, "slots": {{
 Every utterance must be distinct. No commentary."""
 
 
+def slots_grounded(rec: dict) -> bool:
+    """A small local model likes to invent slot values. Keep a record only if its slots really appear in the text."""
+    t = rec["text"].lower()
+    sl = rec["slots"]
+    if sl.get("order_id") and sl["order_id"].lower() not in t:
+        return False
+    if sl.get("time_reference") and sl["time_reference"].lower() not in t:
+        return False
+    if sl.get("amount") is not None and str(int(sl["amount"])) not in t.replace(",", ""):
+        return False
+    return True
+
+
 def parse_batch(raw: str, intents: list[str], language: str, hard: bool) -> tuple[list[dict], int]:
     start, end = raw.find("["), raw.rfind("]")
     if start == -1 or end == -1:
@@ -132,13 +145,15 @@ def parse_batch(raw: str, intents: list[str], language: str, hard: bool) -> tupl
             rec = normalize_record({"text": it["text"], "intent": intent, "slots": it.get("slots") or {}, "language": language}, "synthetic")
             if has_devanagari(rec["text"]) != (language == "hindi"):
                 raise ValueError("script does not match requested language")
+            if not slots_grounded(rec):
+                raise ValueError("slot value not found in text")
             good.append(rec)
         except Exception:
             bad += 1
     return good, bad
 
 
-def run_batch(client: Any, model: str, intents: list[str], language: str, n: int, seed_by_intent: dict, guide: str,
+def run_batch(complete: Any, intents: list[str], language: str, n: int, seed_by_intent: dict, guide: str,
               hard: bool, rng_seed: int, out_dir: Path, tag: str) -> dict[str, Any]:
     rng = random.Random(rng_seed)
     specs = make_specs(intents[0], language, n, rng)
@@ -147,8 +162,7 @@ def run_batch(client: Any, model: str, intents: list[str], language: str, n: int
     prompt = build_prompt(intents, language, specs, anchors, guide, hard)
     for attempt in range(3):
         try:
-            resp = client.messages.create(model=model, max_tokens=4000, messages=[{"role": "user", "content": prompt}])
-            raw = "".join(b.text for b in resp.content if b.type == "text")
+            raw = complete(prompt)
             recs, bad = parse_batch(raw, intents, language, hard)
             if recs:
                 path = out_dir / f"{tag}_{language}_{uuid.uuid4().hex[:6]}.jsonl"
@@ -162,12 +176,13 @@ def run_batch(client: Any, model: str, intents: list[str], language: str, n: int
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="claude-sonnet-5-5")
+    ap.add_argument("--backend", choices=["local", "anthropic"], default="local", help="local = free MLX model (default)")
+    ap.add_argument("--model", default="mlx-community/Qwen2.5-3B-Instruct-4bit")
     ap.add_argument("--per-intent", type=int, default=300)
-    ap.add_argument("--batch-size", type=int, default=20)
+    ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--hard", action="store_true")
     ap.add_argument("--hard-per-pair", type=int, default=40)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=1, help="keep 1 for local MLX")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -198,15 +213,25 @@ def main() -> None:
         print(build_prompt(intents, lang, make_specs(intents[0], lang, n, rng), rng.sample(pool, 5), guide, args.hard))
         return
 
-    from anthropic import Anthropic
-    from dotenv import load_dotenv
+    if args.backend == "local":
+        from src.local_llm import make_completer
 
-    load_dotenv(ROOT / ".env")
-    client = Anthropic()
+        complete = make_completer(args.model)
+    else:
+        from anthropic import Anthropic
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env")
+        client = Anthropic()
+
+        def complete(prompt: str) -> str:
+            resp = client.messages.create(model=args.model, max_tokens=4000, messages=[{"role": "user", "content": prompt}])
+            return "".join(b.text for b in resp.content if b.type == "text")
+
     kept = rejected = 0
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = [
-            ex.submit(run_batch, client, args.model, i, l, n, seed_by_intent, guide, args.hard, args.seed * 100003 + idx, out_dir, t)
+            ex.submit(run_batch, complete, i, l, n, seed_by_intent, guide, args.hard, args.seed * 100003 + idx, out_dir, t)
             for idx, (i, l, n, t) in enumerate(jobs)
         ]
         for f in as_completed(futs):

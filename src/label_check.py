@@ -21,7 +21,7 @@ LABELS = REVIEW_DIR / "haiku_labels.jsonl"
 FIELDS = ["id", "text", "original_intent", "haiku_intent", "decision", "fixed_intent"]
 
 
-def ask_haiku(client: Any, model: str, batch: list[dict[str, Any]], guide: str) -> dict[str, str]:
+def ask_haiku(complete: Any, batch: list[dict[str, Any]], guide: str) -> dict[str, str]:
     defs = "\n".join(f"- {k}: {v}" for k, v in INTENT_BRIEF.items())
     items = "\n".join(f"{i}. {r['text']}" for i, r in enumerate(batch))
     prompt = (
@@ -29,28 +29,28 @@ def ask_haiku(client: Any, model: str, batch: list[dict[str, Any]], guide: str) 
         f"Intents:\n{defs}\n\nLabel guide:\n{guide}\n\nUtterances:\n{items}\n\n"
         f'Reply with ONLY a JSON array like [{{"i": 0, "intent": "..."}}] covering every index. Valid intents: {INTENTS}'
     )
-    resp = client.messages.create(model=model, max_tokens=1500, messages=[{"role": "user", "content": prompt}])
-    raw = "".join(b.text for b in resp.content if b.type == "text")
-    arr = json.loads(raw[raw.find("[") : raw.rfind("]") + 1])
+    raw = complete(prompt)
+    try:
+        arr = json.loads(raw[raw.find("[") : raw.rfind("]") + 1])
+    except json.JSONDecodeError:
+        return {}  # unlabelled; reported in the stats, never silently trusted
     out = {}
     for a in arr:
-        if 0 <= a["i"] < len(batch) and a["intent"] in INTENTS:
+        if isinstance(a, dict) and isinstance(a.get("i"), int) and 0 <= a["i"] < len(batch) and a.get("intent") in INTENTS:
             out[batch[a["i"]]["id"]] = a["intent"]
     return out
 
 
 def cmd_check(model: str, batch_size: int) -> None:
-    from anthropic import Anthropic
-    from dotenv import load_dotenv
+    from src.local_llm import make_classifier_completer
 
-    load_dotenv(ROOT / ".env")
-    client = Anthropic()
+    complete = make_classifier_completer(model)
     guide = (ROOT / "docs/label_guide.md").read_text(encoding="utf-8")
     recs = read_jsonl(SRC)
     labels: dict[str, str] = {r["id"]: r["haiku_intent"] for r in read_jsonl(LABELS)} if LABELS.exists() else {}
     todo = [r for r in recs if r["id"] not in labels]  # resumable
     for i in range(0, len(todo), batch_size):
-        labels.update(ask_haiku(client, model, todo[i : i + batch_size], guide))
+        labels.update(ask_haiku(complete, todo[i : i + batch_size], guide))
         print(f"  labelled {min(i + batch_size, len(todo))}/{len(todo)}")
     write_jsonl(LABELS, [{"id": k, "haiku_intent": v} for k, v in labels.items()])
 
@@ -66,16 +66,20 @@ def cmd_check(model: str, batch_size: int) -> None:
         w.writeheader()
         w.writerows(rows)
     checked = len(recs) - unlabelled
-    stats = {"checked": checked, "disagreements": len(rows), "disagreement_rate": round(len(rows) / checked, 4) if checked else None, "unlabelled": unlabelled, "checker_model": model}
+    stats = {"checked": checked, "disagreements": len(rows), "disagreement_rate": round(len(rows) / checked, 4) if checked else None, "unlabelled": unlabelled, "checker_model": model, "note": "label-check disagreements are model-vs-model; auto-dropped unless a human filled the CSV"}
     (ROOT / "results/data_report").mkdir(parents=True, exist_ok=True)
     (ROOT / "results/data_report/label_check.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     print(json.dumps(stats, indent=2))
     print(f"Review {CSV_PATH}: set decision to keep / fix / drop (fix needs fixed_intent), then `make label-apply`.")
 
 
-def cmd_apply() -> None:
+def cmd_apply(auto_drop: bool = False) -> None:
     with CSV_PATH.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    if auto_drop:  # no human reviewer available: keep only examples where generator label and checker label agree
+        for r in rows:
+            if r["decision"].strip() not in {"keep", "fix", "drop"}:
+                r["decision"] = "drop"
     blank = [r["id"] for r in rows if r["decision"].strip() not in {"keep", "fix", "drop"}]
     if blank:
         raise SystemExit(f"{len(blank)} disagreements have no valid decision (keep|fix|drop). Review every one first.")
@@ -104,10 +108,11 @@ def cmd_apply() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--model", default="claude-haiku-5-5")
+    ap.add_argument("--model", default="mlx-community/Qwen2.5-7B-Instruct-4bit", help="a DIFFERENT, stronger local model than the generator")
+    ap.add_argument("--auto-drop", action="store_true", help="with --apply: drop every disagreement (both models must agree) instead of human review")
     ap.add_argument("--batch-size", type=int, default=10)
     args = ap.parse_args()
-    cmd_apply() if args.apply else cmd_check(args.model, args.batch_size)
+    cmd_apply(args.auto_drop) if args.apply else cmd_check(args.model, args.batch_size)
 
 
 if __name__ == "__main__":
