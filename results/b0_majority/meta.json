@@ -1,0 +1,13 @@
+{
+  "run": "b0_majority",
+  "type": "majority",
+  "model": null,
+  "adapter_path": null,
+  "prompt": "plain",
+  "shots_per_intent": 0,
+  "data": "/Users/karan/Downloads/LLM/data/test/test.jsonl",
+  "n": 164,
+  "perturbed": false,
+  "locked_test": true,
+  "size_mb": null
+}

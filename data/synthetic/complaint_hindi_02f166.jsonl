@@ -1,0 +1,8 @@
+{"id": "119997bd8e", "text": "परिवर्तन करना चाहिए अपने पता बदलना", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8bad1a43ff", "text": "6 बजे फिर डिलीवरी का पता बदलना", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 बजे"}, "language": "hindi", "source": "synthetic"}
+{"id": "cddc474116", "text": "दिन तक डिलीवरी का पता बदलना", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "7279fe2756", "text": "नहीं देर ही डिलीवरी आयी", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "b18cd328df", "text": "कार्ड से पैसे दूध देर करणे नहीं है", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": "card", "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "e233c9441c", "text": "दिन तक रिफंड आयी नहीं", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "ef70c39f1c", "text": "6 बजे फिर रिफंड आयी नहीं", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 बजे"}, "language": "hindi", "source": "synthetic"}
+{"id": "c843444747", "text": "फिर डिलीवरी आयी नहीं", "intent": "complaint", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

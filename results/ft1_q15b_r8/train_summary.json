@@ -1,0 +1,15 @@
+{
+  "run": "ft1_q15b_r8",
+  "config": "configs/train/lora_q15b_r8.yaml",
+  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "iters": 200,
+  "best_val_iter": 150,
+  "best_val_loss": 0.025,
+  "final_train_loss": 0.023,
+  "final_val_loss": 0.027,
+  "peak_mem_gb": null,
+  "avg_tokens_per_sec": 110.125,
+  "train_time_s": 359.7,
+  "best_adapter_dir": "adapters/q15b_r8/best",
+  "checkpoint_note": "checkpoint at iteration 150"
+}

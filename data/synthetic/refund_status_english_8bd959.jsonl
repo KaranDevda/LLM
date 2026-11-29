@@ -1,0 +1,5 @@
+{"id": "45542428e3", "text": "refund abhi tak nahi aaya", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "936c50ba2f", "text": "refund nahi aaya", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "8d29f8f172", "text": "upi se refund nahi aaya", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": "upi", "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "71dc0f1f39", "text": "refund ka status batao", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "85194ddcd1", "text": "refund abhi tak nahi aayaa", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}

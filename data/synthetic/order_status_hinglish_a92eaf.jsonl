@@ -1,0 +1,2 @@
+{"id": "0cd6df1427", "text": "mujye order 45821 tak aane laa 2 hbe", "intent": "order_status", "slots": {"order_id": "45821", "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "6d8fd28c45", "text": "mujhe order 7731 tak aana tha", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

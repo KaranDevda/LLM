@@ -1,0 +1,4 @@
+{"id": "eccc36f1e2", "text": "mera refund kab tak milega order 45821 ka nahi hai", "intent": "refund_status", "slots": {"order_id": "45821", "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "06984cad88", "text": "refund kab tak milega", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "68c8afffb2", "text": "order 7731 ka refund nahi aaya", "intent": "refund_status", "slots": {"order_id": "7731", "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "db2e1e02b2", "text": "refund abhi tak nahi hai", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

@@ -1,0 +1,5 @@
+{"id": "dc1840c270", "text": "mujhe ye order OD 7731 kab tak pahunchega", "intent": "order_status", "slots": {"order_id": "OD 7731", "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "b114233b55", "text": "where is my order 45821", "intent": "order_status", "slots": {"order_id": "45821", "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "bb182d1795", "text": "mera order abhi tak nahi pahuncha", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "aabae56145", "text": "mera order kal shaam tak pahuncha", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "kal shaam"}, "language": "hinglish", "source": "synthetic"}
+{"id": "b41c66a5e8", "text": "mujhe ye order kab tak pahunchega yaar", "intent": "order_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

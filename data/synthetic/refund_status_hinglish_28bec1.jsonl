@@ -1,0 +1,5 @@
+{"id": "8d8c954268", "text": "refund nahi mile upi se", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": "upi", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "843845c4e7", "text": "refund kab aayega upi se", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": "upi", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "06984cad88", "text": "refund kab tak milega", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "dfcf82cfb2", "text": "refund upi se milega", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": "upi", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "57c705dd1f", "text": "refund upi se nahi mile", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": "upi", "time_reference": null}, "language": "hinglish", "source": "synthetic"}

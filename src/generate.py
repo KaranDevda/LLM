@@ -180,6 +180,7 @@ def main() -> None:
     ap.add_argument("--model", default="mlx-community/Qwen2.5-3B-Instruct-4bit")
     ap.add_argument("--per-intent", type=int, default=300)
     ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--intents", nargs="*", help="only these intents (resume a partial run)")
     ap.add_argument("--hard", action="store_true")
     ap.add_argument("--hard-per-pair", type=int, default=40)
     ap.add_argument("--workers", type=int, default=1, help="keep 1 for local MLX")
@@ -201,7 +202,7 @@ def main() -> None:
                 jobs.append(([a, b], LANG_CYCLE[k % 4], args.batch_size, f"hard_{a}_{b}"))
     else:
         n_batches = max(1, args.per_intent // args.batch_size)
-        for intent in INTENTS:
+        for intent in (args.intents or INTENTS):
             for k in range(n_batches):
                 jobs.append(([intent], LANG_CYCLE[k % 4], args.batch_size, intent))
 

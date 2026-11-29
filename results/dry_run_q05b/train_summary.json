@@ -1,0 +1,15 @@
+{
+  "run": "dry_run_q05b",
+  "config": "configs/train/dry_run_q05b.yaml",
+  "base_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "iters": 200,
+  "best_val_iter": 200,
+  "best_val_loss": 0.029,
+  "final_train_loss": 0.024,
+  "final_val_loss": 0.029,
+  "peak_mem_gb": null,
+  "avg_tokens_per_sec": 354.25,
+  "train_time_s": null,
+  "best_adapter_dir": "adapters/dry_q05b/best",
+  "checkpoint_note": "checkpoint at iteration 200"
+}

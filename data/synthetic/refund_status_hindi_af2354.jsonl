@@ -1,0 +1,6 @@
+{"id": "a0d4490d76", "text": "मेरा रिफंड अभी तक नहीं आया", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "b6a5fcc5ac", "text": "मुझे रिफंड कब आये ना", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "424cd9528a", "text": "फिर्वा ऑर्डर कैनसिल करता है", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "c0b9bf42e0", "text": "रिफंड आया ना है", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "e7602e502d", "text": "रिफंड आया ना, मुझे रिफंड मिलने की बात से राहिलूं", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "0f79dc3253", "text": "रिफंड आया ना, मुझे रिफंड आये बिना राहिलूं", "intent": "refund_status", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

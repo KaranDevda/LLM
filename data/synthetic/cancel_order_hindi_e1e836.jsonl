@@ -1,0 +1,6 @@
+{"id": "6fcc4882a8", "text": "आज मुझे अपना ऑर्डर कैंसिल करना है", "intent": "cancel_order", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "38fe4a5fbd", "text": "आज मुझे इस ऑर्डर को वापस कर करना है", "intent": "cancel_order", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "b85080bf96", "text": "आज आप मुझे ऑर्डर कैनसिल करना है", "intent": "cancel_order", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "ed10dbc0b8", "text": "आज इस ऑर्डर को वापस कर करना है", "intent": "cancel_order", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "1f2e0a5265", "text": "आज मुझे आप इस ऑर्डर को वापस कर करना है", "intent": "cancel_order", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "b85080bf96", "text": "आज आप मुझे ऑर्डर कैनसिल करना है", "intent": "cancel_order", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

@@ -1,0 +1,36 @@
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/karan/Downloads/LLM/configs/train/lora_q15b_r8.yaml
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2543.20it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-1.5B-Instruct-4bit[0m                                                          [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 8[0m                                                                         [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata/final[0m                                                                                        [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-04[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m4 · 200[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m256[0m                                                                                               [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.342% (5.276M/1543.714M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m2.581[0m    [38;5;244m6.13s[0m
+  [38;5;244m  25[0m    [1;32m0.307 ▼[0m    [1m  103[0m    [38;5;244m  4.5k[0m
+  [38;5;244m  50[0m    [1;35mval[0m [1m0.043[0m    [38;5;244m7.30s[0m
+  [38;5;244m  50[0m    [1;32m0.091 ▼[0m    [1m  104[0m    [38;5;244m  8.9k[0m
+  [1;32msave[0m  [38;5;244m0000050_adapters.safetensors[0m
+  [38;5;244m  75[0m    [1;32m0.062 ▼[0m    [1m  109[0m    [38;5;244m 13.3k[0m
+  [38;5;244m 100[0m    [1;35mval[0m [1m0.045[0m    [38;5;244m6.94s[0m
+  [38;5;244m 100[0m    [1;32m0.048 ▼[0m    [1m  115[0m    [38;5;244m 17.7k[0m
+  [1;32msave[0m  [38;5;244m0000100_adapters.safetensors[0m
+  [38;5;244m 125[0m    [1;32m0.033 ▼[0m    [1m  108[0m    [38;5;244m 22.2k[0m
+  [38;5;244m 150[0m    [1;35mval[0m [1m0.025[0m    [38;5;244m7.19s[0m
+  [38;5;244m 150[0m    [1;32m0.029 ▼[0m    [1m  117[0m    [38;5;244m 26.6k[0m
+  [1;32msave[0m  [38;5;244m0000150_adapters.safetensors[0m
+  [38;5;244m 175[0m    [1;32m0.024 ▼[0m    [1m  114[0m    [38;5;244m 31.1k[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.027[0m    [38;5;244m7.30s[0m
+  [38;5;244m 200[0m    [1;32m0.023 ▼[0m    [1m  111[0m    [38;5;244m 35.5k[0m
+  [1;32msave[0m  [38;5;244m0000200_adapters.safetensors[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m  200[0m[38;5;244m/200[0m

@@ -1,0 +1,77 @@
+{
+  "per_intent": {
+    "train": {
+      "order_status": 59,
+      "cancel_order": 57,
+      "refund_status": 49,
+      "return_request": 26,
+      "payment_issue": 20,
+      "complaint": 30,
+      "talk_to_human": 26,
+      "update_details": 15,
+      "product_query": 14,
+      "callback_request": 15,
+      "greeting_smalltalk": 13,
+      "out_of_scope": 14
+    },
+    "valid": {
+      "order_status": 8,
+      "cancel_order": 8,
+      "refund_status": 7,
+      "return_request": 4,
+      "payment_issue": 3,
+      "complaint": 4,
+      "talk_to_human": 4,
+      "update_details": 2,
+      "product_query": 2,
+      "callback_request": 2,
+      "greeting_smalltalk": 2,
+      "out_of_scope": 2
+    },
+    "test": {
+      "order_status": 14,
+      "cancel_order": 15,
+      "refund_status": 15,
+      "return_request": 14,
+      "payment_issue": 14,
+      "complaint": 14,
+      "talk_to_human": 13,
+      "update_details": 13,
+      "product_query": 13,
+      "callback_request": 13,
+      "greeting_smalltalk": 13,
+      "out_of_scope": 13
+    }
+  },
+  "per_language": {
+    "train": {
+      "hinglish": 172,
+      "hindi": 64,
+      "english": 102
+    },
+    "valid": {
+      "hinglish": 27,
+      "hindi": 8,
+      "english": 13
+    },
+    "test": {
+      "hinglish": 69,
+      "hindi": 48,
+      "english": 47
+    }
+  },
+  "sources": {
+    "train": {
+      "synthetic": 165,
+      "seed": 173
+    },
+    "valid": {
+      "synthetic": 23,
+      "seed": 25
+    },
+    "test": {
+      "handwritten": 44,
+      "synthetic_verified": 120
+    }
+  }
+}
