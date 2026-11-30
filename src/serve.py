@@ -18,11 +18,13 @@ import time
 from contextlib import asynccontextmanager
 from typing import Any, Literal
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse, StreamingResponse
+import httpx
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from src import tts as tts_mod
 from src.common import ROOT, full_output, needs_handoff, parse_output
 
 MODEL = os.environ.get("SAMJHO_MODEL", str(ROOT / "models/samjho-1.5b"))
@@ -146,6 +148,24 @@ async def chat(req: ChatRequest) -> StreamingResponse:
     return StreamingResponse(gen(), media_type="application/x-ndjson")
 
 
+class TTSRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+
+
+@app.post("/tts")
+async def tts(req: TTSRequest) -> Response:
+    """Realistic voice for one chunk of text (ElevenLabs/Cartesia). 503 = not configured, UI falls back."""
+    if not tts_mod.provider():
+        raise HTTPException(503, "no TTS provider configured")
+    try:
+        return Response(await tts_mod.synth(req.text), media_type="audio/mpeg")
+    except httpx.HTTPStatusError as e:
+        log.warning("tts provider error %s: %s", e.response.status_code, e.response.text[:200])
+        raise HTTPException(502, f"TTS provider returned {e.response.status_code}: {e.response.text[:200]}")
+    except httpx.HTTPError as e:
+        raise HTTPException(502, f"TTS request failed: {type(e).__name__}")
+
+
 @app.post("/classify", response_model=ClassifyResponse)
 async def classify(req: ClassifyRequest) -> dict[str, Any]:
     return classify_text(_state["clf"], req.text)
@@ -156,4 +176,4 @@ def health() -> dict[str, Any]:
     from src.mlx_infer import peak_memory_gb
 
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6  # bytes on macOS -> MB
-    return {"model": MODEL, "adapter": ADAPTER, "chat_model": CHAT_MODEL if "chat" in _state else None, "max_rss_mb": round(rss, 1), "mlx_peak_gb": peak_memory_gb()}
+    return {"model": MODEL, "adapter": ADAPTER, "chat_model": CHAT_MODEL if "chat" in _state else None, "tts": tts_mod.provider(), "max_rss_mb": round(rss, 1), "mlx_peak_gb": peak_memory_gb()}
