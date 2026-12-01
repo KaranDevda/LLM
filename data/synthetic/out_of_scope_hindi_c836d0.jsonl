@@ -1,0 +1,8 @@
+{"id": "cd03ff72c6", "text": "क्या आज खेल में है?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "75adf7a7ea", "text": "हाई हाई, रोजगार बिल क्या है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "08aee14334", "text": "कितना तो मेरा ऑर्डर है?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "7800405d71", "text": "हाई, मैं रिफंड मिलेगा ना?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8b9cfb4707", "text": "कितना मिनट तक रोज होंगे?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "1f9dba2993", "text": "आज खेल में है?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "ce1a73db6d", "text": "हाई, मेरा ऑर्डर है?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8b9cfb4707", "text": "कितना मिनट तक रोज होंगे?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

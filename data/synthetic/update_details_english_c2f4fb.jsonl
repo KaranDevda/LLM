@@ -1,0 +1,4 @@
+{"id": "3a2dae6a21", "text": "delivery address change, order 7731", "intent": "update_details", "slots": {"order_id": "7731", "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "07ba62560e", "text": "update phone number, order 9999", "intent": "update_details", "slots": {"order_id": "9999", "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "22ff7adec5", "text": "morning, address change", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "morning"}, "language": "english", "source": "synthetic"}
+{"id": "79e22a3211", "text": "morning, refund 500", "intent": "update_details", "slots": {"order_id": null, "amount": 500, "payment_method": null, "time_reference": "morning"}, "language": "english", "source": "synthetic"}

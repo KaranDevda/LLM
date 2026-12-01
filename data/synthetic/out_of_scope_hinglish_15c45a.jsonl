@@ -1,0 +1,8 @@
+{"id": "fd958ea602", "text": "aaj mausam kaisaa hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "472bf71265", "text": "mausam kaisaa hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "31e36f27a9", "text": "bhaiya orde kab aayega", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "420ec08a48", "text": "kaun sale karta hai?", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "ea3cb363b0", "text": "bhaiya kaun sale karta hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "472bf71265", "text": "mausam kaisaa hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "714eb4290b", "text": "kaun sale karta hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "472bf71265", "text": "mausam kaisaa hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

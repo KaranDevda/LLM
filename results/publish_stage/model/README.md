@@ -28,21 +28,22 @@ print(generate(model, tok, prompt=tok.apply_chat_template(msgs, tokenize=False, 
 | Run | Model | Intent macro-F1 | Slot F1 | Valid JSON | Handoff recall | p50 (ms) | p95 (ms) | Size on disk | Cost / 1,000 calls |
 |---|---|---|---|---|---|---|---|---|---|
 | b0_majority | majority | 0.013 | 0.000 | 100.0% | 0.0% | 0 | 0 | n/a | ₹0 |
-| b1_tfidf_lr | tfidf | 0.840 | 0.785 | 100.0% | 92.7% | 0 | 0 | n/a | ₹0 |
-| b2_qwen15b_fewshot | mlx-community/Qwen2.5-1.5B-Instruct-4bit | 0.778 | 0.698 | 90.9% | 70.7% | 2285 | 2512 | n/a | ₹0 |
-| ft1_q15b_r8 | mlx-community/Qwen2.5-1.5B-Instruct-4bit | 0.901 | 0.759 | 100.0% | 100.0% | 573 | 637 | n/a | ₹0 |
+| b1_tfidf_lr | tfidf | 0.845 | 0.770 | 100.0% | 92.8% | 0 | 0 | n/a | ₹0 |
+| b2_qwen15b_fewshot | mlx-community/Qwen2.5-1.5B-Instruct-4bit | 0.783 | 0.671 | 91.4% | 66.7% | 1980 | 2123 | n/a | ₹0 |
+| ft1_q15b_r8 | mlx-community/Qwen2.5-1.5B-Instruct-4bit | 0.891 | 0.763 | 99.3% | 95.7% | 937 | 1146 | n/a | ₹0 |
+| ft1_q15b_r8_fused | models/samjho-1.5b | 0.877 | 0.763 | 98.2% | 95.7% | 512 | 748 | 0.88 GB | ₹0 |
 
 ## best fine-tuned: ft1_q15b_r8
 
 | Slice | n | macro-F1 | accuracy | slot F1 |
 |---|---|---|---|---|
-| language: english | 47 | 1.000 | 1.000 | 0.800 |
-| language: hindi | 48 | 0.801 | 0.812 | 0.625 |
-| language: hinglish | 69 | 0.893 | 0.899 | 0.783 |
+| language: english | 81 | 0.953 | 0.951 | 0.851 |
+| language: hindi | 83 | 0.808 | 0.807 | 0.688 |
+| language: hinglish | 114 | 0.906 | 0.904 | 0.740 |
 | source: handwritten | 44 | 0.845 | 0.841 | 0.692 |
-| source: synthetic_verified | 120 | 0.924 | 0.925 | 0.787 |
+| source: synthetic_verified | 234 | 0.901 | 0.897 | 0.778 |
 
-Most confused (gold → pred, count): [['order_status', 'refund_status', 1], ['refund_status', 'complaint', 1], ['refund_status', 'payment_issue', 1], ['return_request', 'complaint', 1], ['return_request', 'callback_request', 1]]
+Most confused (gold → pred, count): [['product_query', 'out_of_scope', 3], ['order_status', 'refund_status', 2], ['refund_status', 'payment_issue', 2], ['payment_issue', '__invalid__', 2], ['greeting_smalltalk', 'talk_to_human', 2]]
 
 
 ## Robustness (50 test utterances, typos + dropped words)
