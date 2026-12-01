@@ -4,19 +4,19 @@ Fine-tune a 1.5B model (4-bit LoRA, MLX) to turn a speech-to-text utterance in H
 `{"intent", "slots", "language"}`, then measure it against TF-IDF and the untrained small model on accuracy, speed and cost (100% free: local MLX models only, no paid API).
 Plan: [docs/SOP.md](docs/SOP.md). Label definitions: [docs/label_guide.md](docs/label_guide.md). Decisions: [docs/decisions.md](docs/decisions.md).
 
-## Results (frozen 164-example test set; every number is in `results/`)
+## Results (frozen 278-example test set; every number is in `results/`)
 
 | Model | Intent macro-F1 | Slot F1 | Valid JSON | Handoff recall | p50 latency |
 |---|---|---|---|---|---|
 | Majority class | 0.013 | 0.000 | 100% | 0% | n/a |
-| TF-IDF + logistic regression | 0.840 | 0.785 | 100% | 92.7% | ~0 ms |
-| Qwen2.5-1.5B few-shot (no training) | 0.778 | 0.698 | 90.9% | 70.7% | 2285 ms |
-| **Fine-tuned 1.5B, LoRA r=8 (adapter)** | **0.901** | 0.759 | 100% | 100% | 573 ms |
-| Same, fused into one 4-bit model | 0.886 | 0.767 | 99.4% | 97.6% | n/a |
+| TF-IDF + logistic regression | 0.845 | 0.770 | 100% | 92.8% | ~0 ms |
+| Qwen2.5-1.5B few-shot (no training) | 0.783 | 0.671 | 91.4% | 66.7% | 1980 ms |
+| **Fine-tuned 1.5B, LoRA r=8 (adapter)** | **0.891** | 0.763 | 99.3% | 95.7% | 937 ms |
+| Same, fused into one 4-bit model | 0.877 | 0.763 | 98.2% | 95.7% | 512 ms |
 
-**Headline:** LoRA fine-tuning lifts intent macro-F1 from 0.778 (few-shot) to 0.901 and handoff recall from 70.7% to 100%, on a laptop.
-It does **not** beat TF-IDF on slot F1 (0.759 vs 0.785), and TF-IDF is far faster, so for intent alone a classic model is a strong baseline.
-By language (adapter): English 1.00, Hinglish 0.89, Hindi 0.80. With typos/dropped words, macro-F1 falls 0.852 -> 0.770 (50 examples).
+**Headline:** LoRA fine-tuning lifts intent macro-F1 from 0.783 (few-shot) to 0.891 and handoff recall from 66.7% to 95.7%, on a laptop.
+It does **not** beat TF-IDF on slot F1 (0.763 vs 0.770), and TF-IDF is far faster and close on intent (0.845 vs 0.891), so a classic model is a strong baseline.
+By language (adapter): English 0.95, Hinglish 0.91, Hindi 0.81. With typos/dropped words, macro-F1 falls 0.852 -> 0.770 (50 examples).
 Serving (fused model, FastAPI, 500 requests, one at a time): p50 496 ms, p95 545 ms, ~2 req/s, 1.08 GB peak MLX memory; 10/500 (2%) hit the safe fallback.
 Full table and charts: [results/comparison.md](results/comparison.md). Decisions and caveats: [docs/decisions.md](docs/decisions.md).
 
@@ -65,9 +65,9 @@ See [docs/SOP.md](docs/SOP.md) (repository structure). Code: `src/` (generate, c
 
 ## Honest status
 
-- **Small data:** 338 train / 48 valid (SOP: ~3,000 / 400) and a 164-example test set (SOP: ~600). 120 test examples and ~200 seeds were written by an AI assistant, not real callers; there is no friends' data. One test example is about 0.6 points, so differences of a few points are noise.
+- **Small data:** 338 train / 48 valid (SOP: ~3,000 / 400) and a 278-example test set (SOP: ~600). 234 test examples and ~200 seeds were written by an AI assistant, not real callers; there is no friends' data. One test example is about 0.6 points, so differences of a few points are noise.
 - **Label quality:** generated labels were checked by a 7B model only; 42% disagreed and were dropped automatically, no human review.
-- **Not done:** the large-model baseline (needs a paid API; the free 7B stand-in stalled on 16 GB), the FT2-FT6 experiments, GGUF/Ollama conversion, `mlx_lm.server` comparison, the demo video, and the Hugging Face upload (needs your account; `python -m src.publish --user <name>` is a dry run until you add `--yes`).
+- **Not done:** the large-model baseline (needs a paid API; the free 7B stand-in stalled on 16 GB), the FT2-FT6 experiments, GGUF/Ollama conversion, `mlx_lm.server` comparison, and the demo video.
 - **Known weakness:** junk input such as `asdf qwerty 12345 !!!` was labelled `update_details`, not `out_of_scope`.
-- Fusing into one 4-bit model cost 1.5 macro-F1 points (0.901 -> 0.886), slightly more than the SOP's "about 1 point".
+- Fusing into one 4-bit model cost 1.4 macro-F1 points (0.891 -> 0.877), slightly more than the SOP's "about 1 point".
 - Prices in `configs/pricing.json` are blank; local runs cost 0.

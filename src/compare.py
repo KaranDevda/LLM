@@ -23,7 +23,9 @@ CHARTS = RES / "charts"
 def load_summaries() -> dict[str, dict[str, Any]]:
     out = {}
     for p in sorted(RES.glob("*/summary.json")):
-        out[p.parent.name] = json.loads(p.read_text())
+        s = json.loads(p.read_text())
+        if "intent_macro_f1" in s and "latency_ms" in s:  # skip non-evaluation summaries (e.g. loadtest)
+            out[p.parent.name] = s
     return out
 
 
