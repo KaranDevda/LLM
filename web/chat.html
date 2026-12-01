@@ -76,6 +76,16 @@ header{position:relative;z-index:2;display:flex;align-items:center;justify-conte
 .mini{all:unset;cursor:pointer;padding:3px 8px;border-radius:7px;border:1px solid var(--line);font-family:var(--sans);font-size:11.5px}.mini:hover{border-color:var(--a);color:var(--text)}
 .tps{color:var(--b)}
 .err{color:var(--bad)}
+/* history drawer */
+#hist{position:fixed;z-index:5;top:0;bottom:0;left:0;width:300px;max-width:86vw;padding:14px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(22px);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .3s}
+#hist.open{transform:none;box-shadow:20px 0 60px -20px rgba(0,0,0,.6)}
+.hh{display:flex;justify-content:space-between;align-items:center;padding:4px 2px}
+#hlist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.hi{display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.2s}
+.hi:hover,.hi.on{border-color:var(--a)}.hi.on{background:var(--panel2)}
+.ht{flex:1;min-width:0}.ht b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ht span{font-size:11.5px;color:var(--mute)}
+.hx{all:unset;cursor:pointer;color:var(--mute);padding:4px 7px;border-radius:7px;font-size:12px}.hx:hover{color:var(--bad);background:var(--panel2)}
+.hempty{color:var(--mute);font-size:13px;line-height:1.5;padding:6px}
 /* composer */
 .composer{position:relative;z-index:2;padding:10px 18px 18px}
 .cbox{max-width:820px;margin:0 auto;border-radius:20px;padding:2px;background:conic-gradient(from var(--ang,0deg),var(--a),var(--b),var(--c),var(--a));animation:spin 6s linear infinite;position:relative}
@@ -105,12 +115,14 @@ textarea::placeholder{color:var(--mute)}
   <div class="right">
     <div class="pill"><i class="dot" id="dot"></i><span id="status">connecting…</span></div>
     <a class="btn hide-sm" href="/intent">🎯 Intent demo</a>
+    <button class="btn" id="hist-btn" title="Chat history">🕘 History</button>
     <button class="btn" id="new">＋ New chat</button>
     <button class="btn" id="tts" title="Read answers aloud" aria-label="Toggle voice">🔊</button>
     <button class="btn" id="theme" aria-label="Toggle theme">◐</button>
   </div>
 </header>
 
+<aside id="hist"><div class="hh"><b>Chat history</b><button class="hx" onclick="$('hist').classList.remove('open')" aria-label="Close">✕</button></div><div id="hlist"></div></aside>
 <div id="scroll"><div class="wrap" id="thread"></div></div>
 
 <div class="composer">
@@ -128,7 +140,11 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const root=document.documentElement;if(store.get("samjho_theme")==="light")root.dataset.theme="light";
 $("theme").onclick=()=>{const l=root.dataset.theme==="light";root.dataset.theme=l?"":"light";store.set("samjho_theme",l?"dark":"light")};
-let msgs=store.get("samjho_chat",[]),ctrl=null,busy=false;
+/* chat history: every conversation is kept in localStorage (this browser only), newest first */
+let chats=store.get("samjho_chats",null);
+if(!chats){const old=store.get("samjho_chat",[]);chats=old.length?[{id:"c0",title:(old.find(m=>m.role==="user")?.content||"Earlier chat").slice(0,48),ts:Date.now(),msgs:old}]:[]}
+let curId=store.get("samjho_cur",null);if(!chats.some(c=>c.id===curId))curId=chats[0]?.id||null;
+let msgs=chats.find(c=>c.id===curId)?.msgs||[],ctrl=null,busy=false;
 const SUGG=[["Explain like I'm 10","How does a LoRA adapter fine-tune an LLM?"],["Write code","Write a Python function that checks if a string is a palindrome, with tests"],
 ["हिंदी में","मुझे समय प्रबंधन के 5 आसान तरीके बताइए"],["Hinglish","Interview ke liye ek strong 2-minute self introduction likh do"],
 ["Plan","Plan a 3-day budget trip to Jaipur"],["Compare","SQL vs NoSQL: when should I use each? Give a table"]];
@@ -203,7 +219,19 @@ function ttsPaint(){$("tts").textContent=ttsOn?"🔊":"🔇"}
 $("tts").onclick=()=>{ttsOn=!ttsOn;store.set("samjho_tts",ttsOn);if(!ttsOn)ttsStop();ttsPaint();toast(ttsOn?"Voice on":"Voice off")};ttsPaint();
 if(synth)synth.onvoiceschanged=()=>{};
 /* streaming */
-function save(){store.set("samjho_chat",msgs.filter(m=>!m.pending).slice(-60))}
+function save(){const clean=msgs.filter(m=>!m.pending).slice(-60);let c=chats.find(x=>x.id===curId);
+  if(!c){if(!clean.length)return;c={id:Date.now().toString(36),title:"",ts:0,msgs:[]};curId=c.id;chats.unshift(c)}
+  c.msgs=clean;c.ts=Date.now();c.title=(clean.find(m=>m.role==="user")?.content||"New chat").slice(0,48);
+  chats.sort((a,b)=>b.ts-a.ts);chats=chats.slice(0,50);store.set("samjho_chats",chats);store.set("samjho_cur",curId);paintHist()}
+function paintHist(){const L=$("hlist");
+  L.innerHTML=chats.length?chats.map(c=>`<div class="hi${c.id===curId?" on":""}" data-id="${c.id}"><div class="ht"><b>${esc(c.title)}</b><span>${new Date(c.ts).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${c.msgs.length} msgs</span></div><button class="hx" data-del="${c.id}" aria-label="Delete chat" title="Delete">✕</button></div>`).join(""):`<p class="hempty">No saved chats yet. Send a message and it will appear here.</p>`}
+function stopAll(){ttsStop();if(busy)ctrl?.abort()}
+function newChat(){stopAll();curId=null;msgs=[];store.set("samjho_cur",null);renderAll();paintHist();$("input").focus()}
+function openChat(id){const c=chats.find(x=>x.id===id);if(!c)return;stopAll();curId=id;msgs=c.msgs;store.set("samjho_cur",id);renderAll();paintHist();$("hist").classList.remove("open")}
+$("hist-btn").onclick=()=>$("hist").classList.toggle("open");
+$("hlist").onclick=e=>{const d=e.target.closest("[data-del]");
+  if(d){const id=d.dataset.del;chats=chats.filter(c=>c.id!==id);store.set("samjho_chats",chats);if(id===curId){stopAll();curId=null;msgs=[];store.set("samjho_cur",null);renderAll()}paintHist();return}
+  const it=e.target.closest(".hi");if(it)openChat(it.dataset.id)};
 async function send(text){text=(text??$("input").value).trim();if(!text||busy)return;
   if(!msgs.length)$("thread").innerHTML="";
   $("input").value="";autosize();msgs.push({role:"user",content:text});addMsg(msgs.at(-1),msgs.length-1);save();run()}
@@ -228,7 +256,7 @@ $("send").onclick=()=>busy?ctrl?.abort():send();
 function autosize(){const t=$("input");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,200)+"px"}
 $("input").addEventListener("input",autosize);
 $("input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
-$("new").onclick=()=>{ttsStop();if(busy)ctrl?.abort();msgs=[];save();renderAll();$("input").focus()};
+$("new").onclick=newChat;
 
 /* voice */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
@@ -255,7 +283,7 @@ function loop(){const k=devicePixelRatio,col=root.dataset.theme==="light"?"60,40
     if(d<105){cx.strokeStyle=`rgba(${col},${.12*(1-d/105)})`;cx.beginPath();cx.moveTo(a.x*k,a.y*k);cx.lineTo(b.x*k,b.y*k);cx.stroke()}}
   requestAnimationFrame(loop)}
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)loop();
-renderAll();
+renderAll();paintHist();
 </script>
 </body>
 </html>

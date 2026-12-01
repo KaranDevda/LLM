@@ -27,5 +27,12 @@ Each entry: what, why, and what would change it. Add your own as you go (the SOP
 23. **Phase 6:** fused 4-bit model scores macro-F1 0.886 vs 0.901 for the adapter (-1.5 pts; valid JSON 99.4%), so serving uses the fused model but the adapter stays the reference. Load test: 500 sequential requests, p50 496 ms, p95 545 ms, 2% fallback, 1.08 GB MLX peak. GGUF/Ollama and `mlx_lm.server` comparison skipped (optional in the SOP).
 24. **Phase 7:** README, model/dataset cards and resume bullets carry only numbers from results/; the dataset card was rewritten because the template claimed Claude generation and human review that did not happen. Hugging Face upload NOT done (public and hard to undo; needs the user's account), demo video not recorded.
 
+25. **Optional paid TTS (2026-11-30).** Overrides the free-only rule for the voice feature only; see details below.
+
 ## 2026-11-30 - Optional paid TTS (ElevenLabs/Cartesia)
 User explicitly asked for realistic Hindi/English/Hinglish voice via ElevenLabs or Cartesia API keys. This overrides the earlier free-only rule for the voice feature ONLY; training, evaluation and the classifier stay free and local. Keys live in .env (git-ignored), used server-side by src/tts.py via POST /tts. With no key the chat falls back to the free browser voice.
+
+
+26. **Chat history (2026-12-01).** `web/chat.html` now keeps every conversation in browser localStorage (50 chats max) with a History drawer. Browser-only, no server storage.
+27. **FT2/FT3/FT5 run on the 338-example set (2026-12-01).** FT4 (n500/1500/3000) cannot run: only 338 train examples exist, so those subsets would not be bigger. FT6 (3B) not run: memory/time on 16 GB. Results: see results/comparison.md.
+28. **Test set expanded 164 -> 278 (2026-12-01).** Added 114 examples (about 9-10 per intent, written by Claude against docs/label_guide.md, tagged `synthetic_verified`, not human speech). 6 candidates with char-3-gram Jaccard >= 0.8 against train/seed/test were dropped. Test set re-locked (new sha256), so older scores on 164 examples are NOT comparable with new scores on 278; FT1 must be re-evaluated. Still below the SOP's ~600.

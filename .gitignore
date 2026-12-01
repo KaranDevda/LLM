@@ -13,3 +13,5 @@ __pycache__/
 *.gguf
 data/final_n*/
 data/review/*.jsonl
+*.DS_Store
+.DS_Store
