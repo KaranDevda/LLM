@@ -17,7 +17,7 @@ online-store support call and return JSON: `{"intent", "slots", "language"}`. Ha
 ## Run it
 ```python
 from mlx_lm import load, generate
-model, tok = load("YOUR_HF_USERNAME/samjho-1.5b")
+model, tok = load("Karanbizfy/samjho-1.5b")
 msgs = [{"role": "system", "content": "Extract intent and slots from the caller utterance. Reply with JSON only."}, {"role": "user", "content": "mera refund abhi tak nahi aaya"}]
 print(generate(model, tok, prompt=tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True), max_tokens=120))
 ```

@@ -3,114 +3,114 @@
   "type": "mlx",
   "model": "models/samjho-1.5b",
   "adapter_path": null,
-  "n": 164,
-  "intent_accuracy": 0.8841463414634146,
-  "intent_macro_f1": 0.8857209111405905,
+  "n": 278,
+  "intent_accuracy": 0.8705035971223022,
+  "intent_macro_f1": 0.8768340756582464,
   "per_intent": {
     "callback_request": {
-      "precision": 0.9166666666666666,
-      "recall": 0.8461538461538461,
-      "f1": 0.88,
-      "support": 13
+      "precision": 0.9130434782608695,
+      "recall": 0.9130434782608695,
+      "f1": 0.9130434782608695,
+      "support": 23
     },
     "cancel_order": {
-      "precision": 0.8823529411764706,
+      "precision": 0.9230769230769231,
       "recall": 1.0,
-      "f1": 0.9375,
-      "support": 15
+      "f1": 0.96,
+      "support": 24
     },
     "complaint": {
-      "precision": 0.8235294117647058,
-      "recall": 1.0,
-      "f1": 0.9032258064516129,
-      "support": 14
+      "precision": 0.8214285714285714,
+      "recall": 0.9583333333333334,
+      "f1": 0.8846153846153846,
+      "support": 24
     },
     "greeting_smalltalk": {
-      "precision": 1.0,
-      "recall": 0.9230769230769231,
-      "f1": 0.96,
-      "support": 13
+      "precision": 0.9444444444444444,
+      "recall": 0.7727272727272727,
+      "f1": 0.85,
+      "support": 22
     },
     "order_status": {
-      "precision": 1.0,
-      "recall": 0.9285714285714286,
-      "f1": 0.9629629629629629,
-      "support": 14
+      "precision": 0.9545454545454546,
+      "recall": 0.875,
+      "f1": 0.9130434782608695,
+      "support": 24
     },
     "out_of_scope": {
-      "precision": 0.7692307692307693,
-      "recall": 0.7692307692307693,
-      "f1": 0.7692307692307693,
-      "support": 13
+      "precision": 0.7083333333333334,
+      "recall": 0.7391304347826086,
+      "f1": 0.723404255319149,
+      "support": 23
     },
     "payment_issue": {
-      "precision": 0.8125,
-      "recall": 0.9285714285714286,
-      "f1": 0.8666666666666667,
-      "support": 14
+      "precision": 0.84,
+      "recall": 0.875,
+      "f1": 0.8571428571428571,
+      "support": 24
     },
     "product_query": {
       "precision": 1.0,
-      "recall": 0.6923076923076923,
-      "f1": 0.8181818181818182,
-      "support": 13
+      "recall": 0.6818181818181818,
+      "f1": 0.8108108108108109,
+      "support": 22
     },
     "refund_status": {
-      "precision": 0.9230769230769231,
-      "recall": 0.8,
-      "f1": 0.8571428571428571,
-      "support": 15
+      "precision": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "f1": 0.8695652173913043,
+      "support": 24
     },
     "return_request": {
-      "precision": 0.8,
-      "recall": 0.8571428571428571,
-      "f1": 0.8275862068965517,
-      "support": 14
+      "precision": 0.88,
+      "recall": 0.9166666666666666,
+      "f1": 0.8979591836734694,
+      "support": 24
     },
     "talk_to_human": {
-      "precision": 0.9230769230769231,
-      "recall": 0.9230769230769231,
-      "f1": 0.9230769230769231,
-      "support": 13
+      "precision": 0.8695652173913043,
+      "recall": 0.9523809523809523,
+      "f1": 0.9090909090909091,
+      "support": 21
     },
     "update_details": {
-      "precision": 0.9230769230769231,
-      "recall": 0.9230769230769231,
-      "f1": 0.9230769230769231,
-      "support": 13
+      "precision": 0.9545454545454546,
+      "recall": 0.9130434782608695,
+      "f1": 0.9333333333333333,
+      "support": 23
     }
   },
-  "slot_f1": 0.7674418604651163,
-  "slot_precision": 0.7333333333333333,
-  "slot_recall": 0.8048780487804879,
+  "slot_f1": 0.7631578947368421,
+  "slot_precision": 0.7073170731707317,
+  "slot_recall": 0.8285714285714286,
   "slot_f1_by_slot": {
-    "order_id": 1.0,
-    "amount": 0.9090909090909091,
-    "payment_method": 0.6666666666666666,
-    "time_reference": 0.5161290322580646
+    "order_id": 0.9824561403508771,
+    "amount": 0.9411764705882353,
+    "payment_method": 0.7999999999999999,
+    "time_reference": 0.48275862068965525
   },
-  "valid_json_rate": 0.9939024390243902,
-  "handoff_recall": 0.975609756097561,
-  "handoff_precision": 0.8695652173913043,
-  "language_accuracy": 0.975609756097561,
+  "valid_json_rate": 0.9820143884892086,
+  "handoff_recall": 0.9565217391304348,
+  "handoff_precision": 0.868421052631579,
+  "language_accuracy": 0.9676258992805755,
   "by_language": {
     "english": {
-      "n": 47,
-      "accuracy": 1.0,
-      "macro_f1": 1.0,
-      "slot_f1": 0.8148148148148148
+      "n": 81,
+      "accuracy": 0.9506172839506173,
+      "macro_f1": 0.9570075757575758,
+      "slot_f1": 0.8235294117647057
     },
     "hindi": {
-      "n": 48,
-      "accuracy": 0.7916666666666666,
-      "macro_f1": 0.7764550264550265,
-      "slot_f1": 0.625
+      "n": 83,
+      "accuracy": 0.7831325301204819,
+      "macro_f1": 0.7796270858770858,
+      "slot_f1": 0.6875
     },
     "hinglish": {
-      "n": 69,
-      "accuracy": 0.8695652173913043,
-      "macro_f1": 0.8719729344729346,
-      "slot_f1": 0.7906976744186046
+      "n": 114,
+      "accuracy": 0.8771929824561403,
+      "macro_f1": 0.8858560522537843,
+      "slot_f1": 0.7536231884057972
     }
   },
   "by_source": {
@@ -121,16 +121,16 @@
       "slot_f1": 0.6923076923076924
     },
     "synthetic_verified": {
-      "n": 120,
-      "accuracy": 0.8916666666666667,
-      "macro_f1": 0.8950799458539397,
-      "slot_f1": 0.7999999999999999
+      "n": 234,
+      "accuracy": 0.8717948717948718,
+      "macro_f1": 0.8800925765442619,
+      "slot_f1": 0.7777777777777778
     }
   },
   "latency_ms": {
-    "p50": 487.765,
-    "p95": 535.5840000000001,
-    "mean": 494.58603658536595
+    "p50": 512.115,
+    "p95": 747.5289999999995,
+    "mean": 547.7948920863308
   },
   "avg_input_tokens": null,
   "avg_output_tokens": null,
@@ -140,27 +140,27 @@
     [
       "product_query",
       "out_of_scope",
+      5
+    ],
+    [
+      "payment_issue",
+      "__invalid__",
       3
     ],
     [
       "order_status",
       "refund_status",
-      1
-    ],
-    [
-      "refund_status",
-      "complaint",
-      1
+      2
     ],
     [
       "refund_status",
       "payment_issue",
-      1
+      2
     ],
     [
-      "return_request",
-      "callback_request",
-      1
+      "greeting_smalltalk",
+      "out_of_scope",
+      2
     ]
   ],
   "locked_test": true,
