@@ -1,0 +1,8 @@
+{"id": "ce15f04498", "text": "arre kuch milega arre", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "e656c7854f", "text": "haan ji matlab kya haan", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "06be71df84", "text": "bhaiya kahaan milega order", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "414807c49b", "text": "arre bhaiya arre", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "4d8a5a1de2", "text": "kya baar milega order", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "8b3a2fbd09", "text": "arre haan ji arre", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "05c3859d81", "text": "kya baar milega order arre", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "44a7014424", "text": "arre haan bhaiya arre", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

@@ -1,0 +1,8 @@
+{"id": "e11ef1dd0b", "text": "mujhe kaise ho kya", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "cf5939708c", "text": "kya kise ho", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "3ed1757717", "text": "hum mai kaise ho", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "626f9736fc", "text": "kaise hi ho", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "d8e9fd9bdd", "text": "mujhko kaise ho", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "c7cfbca283", "text": "kaise ho", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "c7cfbca283", "text": "kaise ho", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "51690a0f01", "text": "hello bhaiya", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

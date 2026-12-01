@@ -1,0 +1,2 @@
+{"id": "702d4a8ab3", "text": "OD 7731 मेरा ऑर्डर कब आएगा", "intent": "product_query", "slots": {"order_id": "OD 7731", "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "bcb5901eca", "text": "6 बजे रिफंड आएगा रेसिपी कब मिलेगा", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 बजे"}, "language": "hindi", "source": "synthetic"}
