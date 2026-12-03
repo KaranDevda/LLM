@@ -15,3 +15,7 @@ data/final_n*/
 data/review/*.jsonl
 *.DS_Store
 .DS_Store
+
+# generated deploy builds (rebuild with scripts/build_static.sh / build_space.sh)
+deploy/static/
+deploy/space/

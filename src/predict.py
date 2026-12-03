@@ -64,6 +64,11 @@ def build_backend(args: argparse.Namespace) -> Backend:
 
             clf = MLXClassifier(args.model, adapter_path=args.adapter_path, prompt="plain")
         return lambda t: (clf.generate(t), None, None)
+    if args.type == "gguf":
+        from src.gguf_infer import GGUFClassifier
+
+        clf = GGUFClassifier(args.model, prompt="plain")
+        return lambda t: (clf.generate(t), None, None)
     if args.type == "api":
         from src.baselines.api_llm import APIClassifier
 
@@ -73,7 +78,7 @@ def build_backend(args: argparse.Namespace) -> Backend:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--type", required=True, choices=["majority", "tfidf", "mlx", "api"])
+    ap.add_argument("--type", required=True, choices=["majority", "tfidf", "mlx", "gguf", "api"])
     ap.add_argument("--run", required=True)
     ap.add_argument("--data", default=str(TEST_PATH))
     ap.add_argument("--train", default=str(ROOT / "data/final/train.jsonl"), help="training data for majority/tfidf baselines")
@@ -86,7 +91,7 @@ def main() -> None:
     ap.add_argument("--warmup", type=int, default=3, help="untimed warm-up calls (local models)")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
-    if args.type in {"mlx", "api"} and not args.model:
+    if args.type in {"mlx", "gguf", "api"} and not args.model:
         raise SystemExit("--model is required for mlx/api")
 
     if Path(args.data).resolve() == TEST_PATH.resolve():
@@ -97,7 +102,7 @@ def main() -> None:
     rng = random.Random(args.seed)
     backend = build_backend(args)
 
-    for r in rows[: args.warmup if args.type == "mlx" else 0]:
+    for r in rows[: args.warmup if args.type in {"mlx", "gguf"} else 0]:
         backend(r["text"])
 
     out_rows: list[dict[str, Any]] = []
