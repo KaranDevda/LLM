@@ -1,0 +1,34 @@
+<script>
+/* Samjho in-browser: answers /classify and /health locally with llama.cpp (WASM) instead of a server. */
+(function(){
+const MODEL_URL="https://huggingface.co/KaranDevda/samjho-1.5b-gguf/resolve/main/samjho-1.5b-q4_k_m.gguf";
+const SYS="Extract intent and slots from the caller utterance. Reply with JSON only.";
+const INT=["order_status","cancel_order","refund_status","return_request","payment_issue","complaint","talk_to_human","update_details","product_query","callback_request","greeting_smalltalk","out_of_scope"];
+const LANG=["hinglish","hindi","english"],PAY=["upi","card","netbanking","cod","wallet"],HAND=["payment_issue","complaint","talk_to_human"];
+const realFetch=window.fetch.bind(window);let wl=null,loading=null;
+const say=t=>{const e=document.getElementById("intent");if(e)e.textContent=t};
+function ensure(){return loading=loading||(async()=>{
+  const {Wllama}=await import("./wllama/index.js");
+  const w=new Wllama({default:"./wllama/wasm/wllama.wasm"});
+  await w.loadModelFromUrl(new URLSearchParams(location.search).get("model")||MODEL_URL,{n_ctx:1024,progressCallback:({loaded,total})=>say("Downloading model "+Math.round(loaded/total*100)+"% (once, ~1 GB)")});
+  say("Loading model…");wl=w;return w})().catch(e=>{loading=null;throw e})}
+function firstJSON(t){const i=t.indexOf("{");if(i<0)return null;let d=0;for(let j=i;j<t.length;j++){if(t[j]==="{")d++;else if(t[j]==="}"&&--d===0)return t.slice(i,j+1)}return null}
+function validate(raw){try{const o=JSON.parse(firstJSON(raw)||"");const s=o.slots||{};
+  if(!INT.includes(o.intent)||!LANG.includes(o.language))return null;
+  const slots={order_id:s.order_id??null,amount:s.amount??null,payment_method:s.payment_method??null,time_reference:s.time_reference??null};
+  if(slots.amount!==null&&(typeof slots.amount!=="number"||slots.amount<0))return null;
+  if(slots.payment_method!==null&&!PAY.includes(slots.payment_method))return null;
+  return{intent:o.intent,slots,language:o.language}}catch{return null}}
+async function classify(text){const w=await ensure();const t0=performance.now();let out=null,att=0;
+  for(const temp of[0,0.3]){att++;
+    const r=await w.createChatCompletion({messages:[{role:"system",content:SYS},{role:"user",content:text}],max_tokens:120,temperature:temp});
+    out=validate(r.choices[0].message.content);if(out)break}
+  const fb=!out;out=out||{intent:"out_of_scope",slots:{order_id:null,amount:null,payment_method:null,time_reference:null},language:"hinglish"};
+  return{...out,handoff:HAND.includes(out.intent),latency_ms:Math.round((performance.now()-t0)*100)/100,fallback:fb,attempts:att}}
+const J=o=>new Response(JSON.stringify(o),{headers:{"content-type":"application/json"}});
+window.fetch=async(u,o)=>{
+  if(u==="/health")return J({model:"samjho-1.5b Q4_K_M, running in your browser",adapter:"LoRA fused",chat_model:null,tts:null});
+  if(u==="/classify"){try{const {text}=JSON.parse(o.body);return J(await classify(text))}catch(e){return new Response(String(e),{status:500})}}
+  return realFetch(u,o)};
+})();
+</script>

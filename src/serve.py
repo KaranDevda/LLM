@@ -29,6 +29,7 @@ from src.common import ROOT, full_output, needs_handoff, parse_output
 
 MODEL = os.environ.get("SAMJHO_MODEL", str(ROOT / "models/samjho-1.5b"))
 ADAPTER = os.environ.get("SAMJHO_ADAPTER") or None
+BACKEND = os.environ.get("SAMJHO_BACKEND", "mlx")  # "mlx" (Mac GPU) or "gguf" (CPU, for hosting)
 # General chat model (set SAMJHO_CHAT_MODEL="" to disable). Bigger = smarter but slower.
 CHAT_MODEL = os.environ.get("SAMJHO_CHAT_MODEL", "mlx-community/Qwen2.5-3B-Instruct-4bit")
 # NOTE: `async def` on purpose. MLX streams are per-thread; the model is loaded on the event-loop thread,
@@ -42,13 +43,20 @@ _lock = threading.Lock()  # one generation at a time on the GPU
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    from src.mlx_infer import MLXClassifier
+    if BACKEND == "gguf":
+        from src.gguf_infer import GGUFChat, GGUFClassifier
 
-    _state["clf"] = MLXClassifier(MODEL, adapter_path=ADAPTER, prompt="plain")  # load once at startup
-    if CHAT_MODEL:
-        from src.chat import ChatModel
+        _state["clf"] = GGUFClassifier(MODEL)
+        if CHAT_MODEL:
+            _state["chat"] = GGUFChat(CHAT_MODEL)
+    else:
+        from src.mlx_infer import MLXClassifier
 
-        _state["chat"] = ChatModel(CHAT_MODEL)
+        _state["clf"] = MLXClassifier(MODEL, adapter_path=ADAPTER, prompt="plain")  # load once at startup
+        if CHAT_MODEL:
+            from src.chat import ChatModel
+
+            _state["chat"] = ChatModel(CHAT_MODEL)
     yield
 
 
@@ -110,6 +118,13 @@ class ChatMessage(BaseModel):
     content: str = Field(max_length=12000)
 
 
+CHAT_SYSTEM = (
+    "You are Samjho, a helpful assistant. Always reply in the same language as the user's latest message: "
+    "Hindi (Devanagari script) if they write Hindi, English if they write English, and Roman-script Hinglish if they write Hinglish. "
+    "Never switch language on your own."
+)
+
+
 class ChatRequest(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1, max_length=60)
     temperature: float = Field(0.7, ge=0, le=1.5)
@@ -122,6 +137,8 @@ async def chat(req: ChatRequest) -> StreamingResponse:
     if "chat" not in _state:
         return StreamingResponse(iter([json.dumps({"error": "chat model disabled"}) + "\n"]), media_type="application/x-ndjson")
     msgs = [m.model_dump() for m in req.messages[-16:]]  # keep the prompt short = fast
+    if not any(m["role"] == "system" for m in msgs):
+        msgs.insert(0, {"role": "system", "content": CHAT_SYSTEM})
 
     async def gen():
         t0, last = time.perf_counter(), None

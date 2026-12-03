@@ -29,7 +29,7 @@ def provider() -> str | None:
     """Which provider is usable right now (None = fall back to the browser voice)."""
     want = _env("TTS_PROVIDER").lower()
     eleven = bool(_env("ELEVENLABS_API_KEY"))
-    cartesia = bool(_env("CARTESIA_API_KEY") and _env("CARTESIA_VOICE_ID"))
+    cartesia = bool(_env("CARTESIA_API_KEY") and (_env("CARTESIA_VOICE_ID") or _env("CARTESIA_VOICE_ID_HI")))
     if want == "elevenlabs":
         return "elevenlabs" if eleven else None
     if want == "cartesia":
@@ -41,13 +41,19 @@ def _language(text: str) -> str:
     return "hi" if _DEVANAGARI.search(text) or len(_HINGLISH.findall(text)) >= 2 else "en"
 
 
+def _voice(provider_name: str, lang: str, default: str = "") -> str:
+    """Per-language voice: <PROVIDER>_VOICE_ID_HI / _EN, falling back to <PROVIDER>_VOICE_ID."""
+    return _env(f"{provider_name}_VOICE_ID_{lang.upper()}") or _env(f"{provider_name}_VOICE_ID", default)
+
+
 async def synth(text: str) -> bytes:
     """Returns MP3 bytes for one short chunk of text. Raises httpx.HTTPError on provider failure."""
     global _client
     _client = _client or httpx.AsyncClient(timeout=30)
     p = provider()
+    lang = _language(text)
     if p == "elevenlabs":
-        voice = _env("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM")  # "Rachel"; set your own in .env
+        voice = _voice("ELEVENLABS", lang, "21m00Tcm4TlvDq8ikWAM")  # "Rachel" fallback; set HI/EN voices in .env
         r = await _client.post(
             f"https://api.elevenlabs.io/v1/text-to-speech/{voice}",
             params={"output_format": "mp3_44100_128"},
@@ -61,8 +67,8 @@ async def synth(text: str) -> bytes:
             json={
                 "model_id": _env("CARTESIA_MODEL", "sonic-latest"),
                 "transcript": text,
-                "voice": {"mode": "id", "id": _env("CARTESIA_VOICE_ID")},
-                "language": _language(text),
+                "voice": {"mode": "id", "id": _voice("CARTESIA", lang)},
+                "language": lang,
                 "output_format": {"container": "mp3", "bit_rate": 128000, "sample_rate": 44100},
             },
         )
