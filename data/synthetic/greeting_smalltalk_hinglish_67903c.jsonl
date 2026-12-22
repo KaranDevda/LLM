@@ -1,0 +1,2 @@
+{"id": "e0c3a0ac9e", "text": "haan ji bhaiya sab badhiya", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "d025ebd293", "text": "hello bhaiya mera ordr kab aayega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

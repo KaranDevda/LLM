@@ -1,0 +1,8 @@
+{"id": "ecec1930aa", "text": "aaj mausam kaisa hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "2a59a89de9", "text": "baad mein call karo", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "50b247b64d", "text": "capital of australia", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "3b58ff21cd", "text": "kisise call karna hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "e3fcb9dcac", "text": "jo phone mila wo 5G hai kya", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "f5e41937a8", "text": "sim card port kaise karte hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "7f28ed241e", "text": "mujhe refund milega na", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "defc9da4d6", "text": "call me later to sort this", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}

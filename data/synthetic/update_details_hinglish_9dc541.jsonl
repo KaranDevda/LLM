@@ -1,0 +1,1 @@
+{"id": "01b4b16f80", "text": "kaam paa jao arre yeh order kab aayegi", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "kaam paa jao"}, "language": "hinglish", "source": "synthetic"}

@@ -1,0 +1,5 @@
+{"id": "a98a19d566", "text": "क्या ये मिक्सर वारंटी के साथ आता है", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "7258da5cb5", "text": "500 रुपयने को मिक्सर क्या वारंटी के साथ आता है", "intent": "product_query", "slots": {"order_id": null, "amount": 500, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "192e029d27", "text": "large size मिक्सर क्या है", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "834a24c294", "text": "क्या इसको आईपीएस 5G है", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "0ab2606200", "text": "ये फोन क्या है", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

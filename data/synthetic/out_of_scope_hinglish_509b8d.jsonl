@@ -1,0 +1,2 @@
+{"id": "ecec1930aa", "text": "aaj mausam kaisa hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "d2e9a0c76e", "text": "meri gaadi ka insurance renew karna hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

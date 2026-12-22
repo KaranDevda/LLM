@@ -1,0 +1,2 @@
+{"id": "d314df998d", "text": "yaar order 70815 kaise milega", "intent": "update_details", "slots": {"order_id": "70815", "amount": null, "payment_method": null, "time_reference": null}, "language": "english", "source": "synthetic"}
+{"id": "68fd8ae691", "text": "plz change my email", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": "card", "time_reference": null}, "language": "english", "source": "synthetic"}

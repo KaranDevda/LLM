@@ -1,0 +1,5 @@
+{"id": "816195c146", "text": "6 baje call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}
+{"id": "e2b88a661e", "text": "yeh amount 1200 hai", "intent": "callback_request", "slots": {"order_id": null, "amount": 1200, "payment_method": "card", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "9bbea3b598", "text": "koi baat nahi, baad mein call karo", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "9317887b3f", "text": "call baad mein", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "00486da24c", "text": "koi baat nahi, 6 baje call kro", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}

@@ -1,0 +1,8 @@
+{"id": "16cbc517f5", "text": "दिलाले पता बदलना", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8785ba6974", "text": "6 बजे फोन करना", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 बजे"}, "language": "hindi", "source": "synthetic"}
+{"id": "47fe0a0ce6", "text": "500 रुपय", "intent": "update_details", "slots": {"order_id": null, "amount": 500, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "3692a9cc8a", "text": "पता बदलना", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8785ba6974", "text": "6 बजे फोन करना", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 बजे"}, "language": "hindi", "source": "synthetic"}
+{"id": "47fe0a0ce6", "text": "500 रुपय", "intent": "update_details", "slots": {"order_id": null, "amount": 500, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8785ba6974", "text": "6 बजे फोन करना", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 बजे"}, "language": "hindi", "source": "synthetic"}
+{"id": "6011d4fa43", "text": "500 रुप", "intent": "update_details", "slots": {"order_id": null, "amount": 500, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

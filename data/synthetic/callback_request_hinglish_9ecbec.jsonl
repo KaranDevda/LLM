@@ -1,0 +1,4 @@
+{"id": "ccf6e56bb3", "text": "6 baje arre baad call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje arre"}, "language": "hinglish", "source": "synthetic"}
+{"id": "614f295f56", "text": "45821 ka order kab aayega, upi se paya", "intent": "callback_request", "slots": {"order_id": "45821", "amount": null, "payment_method": "upi", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "49befa8c2d", "text": "kaun ka order tim to aayega, 2000 rupees paya", "intent": "callback_request", "slots": {"order_id": null, "amount": 2000, "payment_method": "card", "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "ccf6e56bb3", "text": "6 baje arre baad call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje arre"}, "language": "hinglish", "source": "synthetic"}
