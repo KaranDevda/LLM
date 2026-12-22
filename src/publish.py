@@ -92,7 +92,7 @@ and English, each labelled with `intent`, `slots` (order_id, amount, payment_met
 **Size:** {n_train} train / {n_valid} validation. Sources (train): {sources_train}. The locked test set is **not** included.
 
 **How it was made**
-1. ~200 hand-written seed examples (written by an AI assistant, labelled against the project's label guide).
+1. 200 seed examples, written by an AI assistant and labelled against the project's label guide (`docs/label_guide.md`).
 2. Synthetic examples generated locally with Qwen2.5-3B-Instruct (4-bit, MLX) using persona / mood / noise controls,
    schema-validated, slot values required to appear in the text. {raw_synthetic} generated.
 3. Cleaning: exact and near-duplicate removal (char-3-gram Jaccard > 0.9) and removal of copies of seed examples
@@ -134,6 +134,7 @@ def main() -> None:
     ap.add_argument("--fused", default="models/samjho-1.5b")
     ap.add_argument("--gguf", default="models/samjho-1.5b-q4_k_m.gguf")
     ap.add_argument("--adapter", default="adapters/q15b_r8/best")
+    ap.add_argument("--skip-gguf", action="store_true", help="leave the GGUF repo as it is (e.g. its file was not rebuilt from this model)")
     ap.add_argument("--include-realish", action="store_true")
     ap.add_argument("--yes", action="store_true")
     args = ap.parse_args()
@@ -169,6 +170,8 @@ def main() -> None:
         (f"{args.user}/samjho-1.5b-lora", "model", [(ROOT / args.adapter, ""), (STAGE / "adapter/README.md", "README.md")]),
         (f"{args.user}/samjho-intents", "dataset", [(STAGE / "dataset", "")]),
     ]
+    if args.skip_gguf:
+        uploads = [u for u in uploads if not u[0].endswith("-gguf")]
     print(json.dumps({repo: [str(Path(p).relative_to(ROOT)) for p, _ in items] for repo, _, items in uploads}, indent=2))
     missing = [str(p) for _, _, items in uploads for p, _ in items if not Path(p).exists()]
     if missing:

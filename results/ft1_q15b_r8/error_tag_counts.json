@@ -1,0 +1,38 @@
+{
+  "run": "ft1_q15b_r8",
+  "n_error_rows": 55,
+  "by_cause": {
+    "model_mistake": 23,
+    "hindi_weakness": 18,
+    "slot_format": 11,
+    "unclear_label": 2,
+    "two_intents": 1
+  },
+  "by_kind": {
+    "wrong_intent": 28,
+    "slots_only": 24,
+    "invalid_output": 3
+  },
+  "by_language": {
+    "hindi": 25,
+    "hinglish": 20,
+    "english": 10
+  },
+  "cause_by_language": {
+    "english": {
+      "model_mistake": 7,
+      "slot_format": 3
+    },
+    "hindi": {
+      "hindi_weakness": 18,
+      "slot_format": 4,
+      "model_mistake": 3
+    },
+    "hinglish": {
+      "model_mistake": 13,
+      "slot_format": 4,
+      "unclear_label": 2,
+      "two_intents": 1
+    }
+  }
+}

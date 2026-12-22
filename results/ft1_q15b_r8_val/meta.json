@@ -1,0 +1,13 @@
+{
+  "run": "ft1_q15b_r8_val",
+  "type": "mlx",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "adapter_path": "adapters/q15b_r8/best",
+  "prompt": "plain",
+  "shots_per_intent": 0,
+  "data": "data/final/valid_records.jsonl",
+  "n": 78,
+  "perturbed": false,
+  "locked_test": true,
+  "size_mb": null
+}

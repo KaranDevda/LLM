@@ -1,0 +1,168 @@
+{
+  "run": "ft1_q15b_r8_fused",
+  "type": "mlx",
+  "model": "models/samjho-1.5b",
+  "adapter_path": null,
+  "n": 278,
+  "intent_accuracy": 0.8812949640287769,
+  "intent_macro_f1": 0.8929479896980953,
+  "per_intent": {
+    "callback_request": {
+      "precision": 0.7666666666666667,
+      "recall": 1.0,
+      "f1": 0.8679245283018868,
+      "support": 23
+    },
+    "cancel_order": {
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "support": 24
+    },
+    "complaint": {
+      "precision": 0.9473684210526315,
+      "recall": 0.75,
+      "f1": 0.8372093023255814,
+      "support": 24
+    },
+    "greeting_smalltalk": {
+      "precision": 0.84,
+      "recall": 0.9545454545454546,
+      "f1": 0.8936170212765957,
+      "support": 22
+    },
+    "order_status": {
+      "precision": 0.95,
+      "recall": 0.7916666666666666,
+      "f1": 0.8636363636363636,
+      "support": 24
+    },
+    "out_of_scope": {
+      "precision": 0.9375,
+      "recall": 0.6521739130434783,
+      "f1": 0.7692307692307693,
+      "support": 23
+    },
+    "payment_issue": {
+      "precision": 0.8846153846153846,
+      "recall": 0.9583333333333334,
+      "f1": 0.92,
+      "support": 24
+    },
+    "product_query": {
+      "precision": 0.9411764705882353,
+      "recall": 0.7272727272727273,
+      "f1": 0.8205128205128205,
+      "support": 22
+    },
+    "refund_status": {
+      "precision": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "f1": 0.9166666666666666,
+      "support": 24
+    },
+    "return_request": {
+      "precision": 0.9545454545454546,
+      "recall": 0.875,
+      "f1": 0.9130434782608695,
+      "support": 24
+    },
+    "talk_to_human": {
+      "precision": 1.0,
+      "recall": 0.9523809523809523,
+      "f1": 0.975609756097561,
+      "support": 21
+    },
+    "update_details": {
+      "precision": 0.92,
+      "recall": 1.0,
+      "f1": 0.9583333333333334,
+      "support": 23
+    }
+  },
+  "slot_f1": 0.7299270072992701,
+  "slot_precision": 0.746268656716418,
+  "slot_recall": 0.7142857142857143,
+  "slot_f1_by_slot": {
+    "order_id": 1.0,
+    "amount": 1.0,
+    "payment_method": 0.7058823529411764,
+    "time_reference": 0.3333333333333333
+  },
+  "valid_json_rate": 0.9676258992805755,
+  "handoff_recall": 0.8985507246376812,
+  "handoff_precision": 0.9538461538461539,
+  "language_accuracy": 0.8561151079136691,
+  "by_language": {
+    "english": {
+      "n": 81,
+      "accuracy": 0.9259259259259259,
+      "macro_f1": 0.9402029343205814,
+      "slot_f1": 0.761904761904762
+    },
+    "hindi": {
+      "n": 83,
+      "accuracy": 0.7951807228915663,
+      "macro_f1": 0.7951426862611073,
+      "slot_f1": 0.6206896551724138
+    },
+    "hinglish": {
+      "n": 114,
+      "accuracy": 0.9122807017543859,
+      "macro_f1": 0.91637274058781,
+      "slot_f1": 0.7575757575757576
+    }
+  },
+  "by_source": {
+    "handwritten": {
+      "n": 44,
+      "accuracy": 0.8863636363636364,
+      "macro_f1": 0.8849867724867725,
+      "slot_f1": 0.6666666666666666
+    },
+    "synthetic_verified": {
+      "n": 234,
+      "accuracy": 0.8803418803418803,
+      "macro_f1": 0.894720369318024,
+      "slot_f1": 0.7433628318584072
+    }
+  },
+  "latency_ms": {
+    "p50": 705.64,
+    "p95": 1059.9759999999983,
+    "mean": 757.4512230215828
+  },
+  "avg_input_tokens": null,
+  "avg_output_tokens": null,
+  "cost_per_1000_calls_inr": 0.0,
+  "size_mb": 880.1,
+  "top_confusions": [
+    [
+      "out_of_scope",
+      "__invalid__",
+      4
+    ],
+    [
+      "product_query",
+      "__invalid__",
+      3
+    ],
+    [
+      "return_request",
+      "callback_request",
+      2
+    ],
+    [
+      "out_of_scope",
+      "greeting_smalltalk",
+      2
+    ],
+    [
+      "order_status",
+      "update_details",
+      2
+    ]
+  ],
+  "locked_test": true,
+  "perturbed": false
+}

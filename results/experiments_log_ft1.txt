@@ -1,0 +1,68 @@
+=== 13:12:06 FT1 training finished
+{
+  "run": "ft1_q15b_r8",
+  "config": "configs/train/lora_q15b_r8.yaml",
+  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "iters": 300,
+  "train_examples": 570,
+  "valid_examples": 78,
+  "best_val_iter": 300,
+  "best_val_loss": 0.031,
+  "final_train_loss": 0.019,
+  "final_val_loss": 0.031,
+  "peak_mem_gb": 4.47,
+  "avg_tokens_per_sec": 87.08333333333333,
+  "train_time_s": 783.2,
+  "best_adapter_dir": "adapters/q15b_r8/best",
+  "checkpoint_note": "checkpoint at iteration 300"
+}=== 13:12:06 score FT1 on valid
+  25/78  last latency 767 ms
+  50/78  last latency 1082 ms
+  75/78  last latency 932 ms
+  78/78  last latency 745 ms
+wrote results/ft1_q15b_r8_val/predictions.jsonl (78 rows). Next: python -m src.evaluate --run ft1_q15b_r8_val
+/Users/karan/Downloads/LLM/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+ft1_q15b_r8_val: n=78 macroF1=0.903 acc=0.910 slotF1=0.791 validJSON=0.987 handoffRecall=0.909 p50=797ms p95=1081ms cost/1k=0.0
+  most confused (gold -> pred, count): [['out_of_scope', 'order_status', 1], ['greeting_smalltalk', 'out_of_scope', 1], ['product_query', '__invalid__', 1]]
+=== 13:13:15 score FT1 on test
+  25/278  last latency 781 ms
+  50/278  last latency 885 ms
+  75/278  last latency 727 ms
+  100/278  last latency 683 ms
+  125/278  last latency 774 ms
+  150/278  last latency 787 ms
+  175/278  last latency 983 ms
+  200/278  last latency 755 ms
+  225/278  last latency 756 ms
+  250/278  last latency 820 ms
+  275/278  last latency 776 ms
+  278/278  last latency 693 ms
+wrote results/ft1_q15b_r8/predictions.jsonl (278 rows). Next: python -m src.evaluate --run ft1_q15b_r8
+/Users/karan/Downloads/LLM/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+ft1_q15b_r8: n=278 macroF1=0.892 acc=0.888 slotF1=0.712 validJSON=0.989 handoffRecall=0.899 p50=769ms p95=952ms cost/1k=0.0
+  most confused (gold -> pred, count): [['out_of_scope', 'greeting_smalltalk', 3], ['return_request', 'callback_request', 2], ['order_status', 'update_details', 2]]
+=== 13:16:59 fuse
+Loading pretrained model
+=== 13:17:02 FUSED_READY
+  25/278  last latency 659 ms
+  50/278  last latency 667 ms
+  75/278  last latency 746 ms
+  100/278  last latency 765 ms
+  125/278  last latency 780 ms
+  150/278  last latency 632 ms
+  175/278  last latency 760 ms
+  200/278  last latency 732 ms
+  225/278  last latency 779 ms
+  250/278  last latency 776 ms
+  275/278  last latency 666 ms
+  278/278  last latency 613 ms
+wrote results/ft1_q15b_r8_fused/predictions.jsonl (278 rows). Next: python -m src.evaluate --run ft1_q15b_r8_fused
+/Users/karan/Downloads/LLM/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+ft1_q15b_r8_fused: n=278 macroF1=0.893 acc=0.881 slotF1=0.730 validJSON=0.968 handoffRecall=0.899 p50=706ms p95=1060ms cost/1k=0.0
+  most confused (gold -> pred, count): [['out_of_scope', '__invalid__', 4], ['product_query', '__invalid__', 3], ['return_request', 'callback_request', 2]]
+=== 13:20:38 compare
+compare ok
+=== 13:20:39 FINISH_DONE
