@@ -1,0 +1,8 @@
+{"id": "b2a1580fe7", "text": "नमस्कार", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "43a7c8d22d", "text": "निजी बात है", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "5574963609", "text": "हाँ जी आप को सुनना है", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "f244577a1c", "text": "आज खैर बात नहीं है", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "16bc75c32a", "text": "आपका ऑर्डर कब आयेगा", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "c7ff772998", "text": "आपका ऑर्डर नहीं आया", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "2c3268938e", "text": "हारा हुआ", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "7fa72eb812", "text": "हारा हुआ रिफंड आयेगा", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

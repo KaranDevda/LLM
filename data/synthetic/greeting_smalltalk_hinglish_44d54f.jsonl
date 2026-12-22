@@ -1,0 +1,8 @@
+{"id": "552c78738d", "text": "mujhse nahi mila", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "7730235eae", "text": "sabhi nai milega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "b4b2c50d1d", "text": "hi bhaiya kab aayega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "2a0a8bf497", "text": "yaar kab aayega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "60b3347ef4", "text": "ye nahi milega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "a3bde2e2d6", "text": "arre kab milega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "9d08139fdf", "text": "yaar kab milega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "b85b504abc", "text": "hi nahi milega", "intent": "greeting_smalltalk", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

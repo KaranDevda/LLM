@@ -1,0 +1,8 @@
+{"id": "fd958ea602", "text": "aaj mausam kaisaa hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "a1a8cb1aa0", "text": "sim card port kaise karo", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "7e92b4e1b6", "text": "mujhe paisa kat gaya", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "f17bba29df", "text": "mujhe delivery ka pata bhalachhe", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "2e83df7b39", "text": "kuch abhi tak nahi mile", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "cc814f10e1", "text": "kya order kab aayega", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "4b61e3ab54", "text": "order kab tak aayega", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "0ad400ac5b", "text": "kuch matlab karna hai", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

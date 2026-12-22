@@ -1,0 +1,4 @@
+{"id": "d56edf93bd", "text": "kya ye mixer warranty hai?", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "277628fa15", "text": "mujhe wo nai hai ye 5G phone?", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "ac5835f980", "text": "kya ye mobile kitne size hai?", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "81f1790917", "text": "kya wo phone kitne kaama hai?", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

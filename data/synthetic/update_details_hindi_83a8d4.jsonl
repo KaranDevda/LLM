@@ -1,0 +1,8 @@
+{"id": "8315cc42d2", "text": "पता बदलना है आज रात रहने तक", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "आज रात रहने तक"}, "language": "hindi", "source": "synthetic"}
+{"id": "935c0e8a30", "text": "आपका जरुर रिफंड", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "87013ba253", "text": "आपका जरुर रिफंड दे", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "b590f2f130", "text": "आज रिफंड नहीं आया रात रहने तक", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "eb4f136bc2", "text": "आपका रिफंड दे", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "ffe0dfed04", "text": "आपका रिफंड दे रात रहने तक", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "ffe0dfed04", "text": "आपका रिफंड दे रात रहने तक", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "eb4f136bc2", "text": "आपका रिफंड दे", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

@@ -1,0 +1,8 @@
+{"id": "4d20dc2e8d", "text": "शाम को फोन करना", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8785ba6974", "text": "6 बजे फोन करना", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "f1ae15cdd3", "text": "1000 रुपयसे फोन करना", "intent": "callback_request", "slots": {"order_id": null, "amount": 1000, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "3928e23253", "text": "45821 ऑर्डर अभी तक नहीं पहुँचा है", "intent": "callback_request", "slots": {"order_id": "45821", "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "69c9c9c8cf", "text": "6 बजे शाम को फोन करना", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "19b3608668", "text": "2000 रुपयसे फोन करना", "intent": "callback_request", "slots": {"order_id": null, "amount": 2000, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "99ed6e42d8", "text": "आज शाम को फोन करना", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "8566722551", "text": "दो घंटे बाद फोन करना", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

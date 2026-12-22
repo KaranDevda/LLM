@@ -1,0 +1,2 @@
+{"id": "10dc44c3d9", "text": "product kharab hai wapas karna hai", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "598c98a291", "text": "product kharab hai wapas karna hai haan", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

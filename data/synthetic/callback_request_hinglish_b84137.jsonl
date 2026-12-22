@@ -1,0 +1,6 @@
+{"id": "a34f53c557", "text": "arre, 6 baje call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}
+{"id": "f66318eedb", "text": "bhaiya, 7 baje call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "7 baje"}, "language": "hinglish", "source": "synthetic"}
+{"id": "5e08d7fbc6", "text": "call me baad mein 6 baje", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}
+{"id": "816195c146", "text": "6 baje call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}
+{"id": "c17d23c3d1", "text": "6 baje, call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}
+{"id": "816195c146", "text": "6 baje call karna", "intent": "callback_request", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "6 baje"}, "language": "hinglish", "source": "synthetic"}

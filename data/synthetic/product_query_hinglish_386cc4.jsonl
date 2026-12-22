@@ -1,0 +1,3 @@
+{"id": "6d96c442d6", "text": "mixer warn material ka hai kya kuch nahi", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "2dc436092c", "text": "phone ka camera kitne megapixel ka hai", "intent": "product_query", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}
+{"id": "e5adfbf2c1", "text": "order kab tak aayega OD 7731?", "intent": "product_query", "slots": {"order_id": "OD 7731", "amount": null, "payment_method": null, "time_reference": null}, "language": "hinglish", "source": "synthetic"}

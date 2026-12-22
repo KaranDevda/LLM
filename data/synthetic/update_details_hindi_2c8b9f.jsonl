@@ -1,0 +1,5 @@
+{"id": "e5d20faa75", "text": "कल शाम बच्चे का वायर फोन कर लीजिए", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "कल शाम"}, "language": "hindi", "source": "synthetic"}
+{"id": "fd413ede25", "text": "कल शाम बच्चे का वायर फैसला करना है", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": "कल शाम"}, "language": "hindi", "source": "synthetic"}
+{"id": "2d54d75595", "text": "कोने गलत दिला है", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "51ad4c6d4e", "text": "आईपीक्रम बदलना है", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "2d54d75595", "text": "कोने गलत दिला है", "intent": "update_details", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}

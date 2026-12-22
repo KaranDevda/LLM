@@ -1,0 +1,7 @@
+{"id": "c363cb008e", "text": "मेरा ऑर्डर कहाँ तक पहुँचा है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "3d63f07bd4", "text": "दिल्ली का मौसम कैसा है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "9dd0810dfb", "text": "मुझे बिजली का बिल भरना है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "3868ec4f22", "text": "product kharab hai wapas karna है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "1d70f3d057", "text": "jaise आपका पैसा नहीं आया है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "3868ec4f22", "text": "product kharab hai wapas karna है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
+{"id": "63c7445d1e", "text": "२००० रुपयनहीं आ चैना है", "intent": "out_of_scope", "slots": {"order_id": null, "amount": null, "payment_method": null, "time_reference": null}, "language": "hindi", "source": "synthetic"}
