@@ -2,76 +2,76 @@
   "per_intent": {
     "train": {
       "order_status": 59,
-      "cancel_order": 57,
-      "refund_status": 49,
-      "return_request": 26,
+      "cancel_order": 54,
+      "refund_status": 46,
+      "return_request": 24,
       "payment_issue": 20,
-      "complaint": 30,
+      "complaint": 26,
       "talk_to_human": 26,
-      "update_details": 15,
-      "product_query": 14,
-      "callback_request": 15,
-      "greeting_smalltalk": 13,
-      "out_of_scope": 14
+      "update_details": 88,
+      "product_query": 61,
+      "callback_request": 79,
+      "greeting_smalltalk": 57,
+      "out_of_scope": 30
     },
     "valid": {
       "order_status": 8,
-      "cancel_order": 8,
-      "refund_status": 7,
-      "return_request": 4,
+      "cancel_order": 7,
+      "refund_status": 6,
+      "return_request": 3,
       "payment_issue": 3,
       "complaint": 4,
       "talk_to_human": 4,
-      "update_details": 2,
-      "product_query": 2,
-      "callback_request": 2,
-      "greeting_smalltalk": 2,
-      "out_of_scope": 2
+      "update_details": 12,
+      "product_query": 8,
+      "callback_request": 11,
+      "greeting_smalltalk": 8,
+      "out_of_scope": 4
     },
     "test": {
-      "order_status": 14,
-      "cancel_order": 15,
-      "refund_status": 15,
-      "return_request": 14,
-      "payment_issue": 14,
-      "complaint": 14,
-      "talk_to_human": 13,
-      "update_details": 13,
-      "product_query": 13,
-      "callback_request": 13,
-      "greeting_smalltalk": 13,
-      "out_of_scope": 13
+      "order_status": 24,
+      "cancel_order": 24,
+      "refund_status": 24,
+      "return_request": 24,
+      "payment_issue": 24,
+      "complaint": 24,
+      "talk_to_human": 21,
+      "update_details": 23,
+      "product_query": 22,
+      "callback_request": 23,
+      "greeting_smalltalk": 22,
+      "out_of_scope": 23
     }
   },
   "per_language": {
     "train": {
-      "hinglish": 172,
-      "hindi": 64,
-      "english": 102
+      "hinglish": 303,
+      "hindi": 112,
+      "english": 155
     },
     "valid": {
-      "hinglish": 27,
-      "hindi": 8,
-      "english": 13
+      "hinglish": 38,
+      "hindi": 17,
+      "english": 23
     },
     "test": {
-      "hinglish": 69,
-      "hindi": 48,
-      "english": 47
+      "hinglish": 114,
+      "hindi": 83,
+      "english": 81
     }
   },
   "sources": {
     "train": {
-      "synthetic": 165,
-      "seed": 173
+      "synthetic": 398,
+      "seed": 172
     },
     "valid": {
-      "synthetic": 23,
-      "seed": 25
+      "seed": 26,
+      "synthetic": 52
     },
     "test": {
       "handwritten": 44,
-      "synthetic_verified": 120
+      "synthetic_verified": 234
     }
   }
 }

@@ -7,6 +7,7 @@ The test set is built and frozen separately (src.freeze); the pool has already b
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import shutil
 from collections import defaultdict
@@ -77,6 +78,8 @@ def main() -> None:
     write_jsonl(out / "train_records.jsonl", train)  # traceability: ids + source for every training example
     write_jsonl(out / "valid_records.jsonl", valid)
     print(f"train={len(train)} valid={len(valid)} -> {out.relative_to(ROOT)}")
+    split_stats = {"train": len(train), "valid": len(valid), "valid_frac": args.valid_frac, "max_per_intent": args.max_per_intent or None,
+                   "seed": args.seed, "subsets": {}}
 
     for n in args.subsets:
         d = ROOT / f"data/final_n{n}"
@@ -84,9 +87,14 @@ def main() -> None:
             print(f"  skip subset {n}: only {len(train)} training examples")
             shutil.rmtree(d, ignore_errors=True)
             continue
-        write_jsonl(d / "train.jsonl", to_chat(stratified_subset(train, n, args.seed)))
+        sub = stratified_subset(train, n, args.seed)
+        write_jsonl(d / "train.jsonl", to_chat(sub))
         shutil.copy(out / "valid.jsonl", d / "valid.jsonl")
-        print(f"  subset {n} -> {d.relative_to(ROOT)}")
+        split_stats["subsets"][n] = len(sub)
+        print(f"  subset {n} -> {d.relative_to(ROOT)} ({len(sub)} examples)")
+    rep = ROOT / "results/data_report"
+    rep.mkdir(parents=True, exist_ok=True)
+    (rep / "split_stats.json").write_text(json.dumps(split_stats, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

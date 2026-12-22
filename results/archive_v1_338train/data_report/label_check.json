@@ -1,0 +1,13 @@
+{
+  "checked": 283,
+  "disagreements": 119,
+  "disagreement_rate": 0.4205,
+  "unlabelled": 24,
+  "checker_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "note": "label-check disagreements are model-vs-model; auto-dropped unless a human filled the CSV",
+  "review_outcome": {
+    "keep": 0,
+    "fix": 0,
+    "drop": 119
+  }
+}

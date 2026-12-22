@@ -51,11 +51,9 @@
 {"text": "hello haan ji bolo", "intent": "greeting_smalltalk", "slots": {}, "language": "hinglish"}
 {"text": "namaste kaise ho aap", "intent": "greeting_smalltalk", "slots": {}, "language": "hinglish"}
 {"text": "हेलो जी नमस्ते", "intent": "greeting_smalltalk", "slots": {}, "language": "hindi"}
-{"text": "hi good morning", "intent": "greeting_smalltalk", "slots": {}, "language": "english"}
 {"text": "haan ji bhaiya sun raha hu bolo", "intent": "greeting_smalltalk", "slots": {}, "language": "hinglish"}
 {"text": "aaj mausam kaisa hai", "intent": "out_of_scope", "slots": {}, "language": "hinglish"}
 {"text": "आज क्रिकेट मैच का स्कोर क्या है", "intent": "out_of_scope", "slots": {}, "language": "hindi"}
-{"text": "what is the capital of australia", "intent": "out_of_scope", "slots": {}, "language": "english"}
 {"text": "bhaiya mujhe ek achha sa restaurant batao paas mein", "intent": "out_of_scope", "slots": {}, "language": "hinglish"}
 {"text": "mera bijli ka bill kitna aaya hai", "intent": "out_of_scope", "slots": {}, "language": "hinglish"}
 {"text": "bhaiya mera saman kab tak pahunchega", "intent": "order_status", "slots": {}, "language": "hinglish"}
@@ -88,7 +86,6 @@
 {"text": "मेरा रिफंड कब आएगा", "intent": "refund_status", "slots": {}, "language": "hindi"}
 {"text": "रिफंड अभी तक अकाउंट में नहीं आया", "intent": "refund_status", "slots": {}, "language": "hindi"}
 {"text": "मेरे 600 रुपये वापस कब मिलेंगे", "intent": "refund_status", "slots": {"amount": 600}, "language": "hindi"}
-{"text": "where is my refund", "intent": "refund_status", "slots": {}, "language": "english"}
 {"text": "refund for order OD 8810 is still pending", "intent": "refund_status", "slots": {"order_id": "OD 8810"}, "language": "english"}
 {"text": "you said refund in 3 days it has been two weeks", "intent": "refund_status", "slots": {}, "language": "english"}
 {"text": "refund wallet mein aana tha nahi aaya", "intent": "refund_status", "slots": {"payment_method": "wallet"}, "language": "hinglish"}
@@ -185,7 +182,6 @@
 {"text": "हेलो कैसे हो", "intent": "greeting_smalltalk", "slots": {}, "language": "hindi"}
 {"text": "आपका दिन अच्छा रहे", "intent": "greeting_smalltalk", "slots": {}, "language": "hindi"}
 {"text": "hi there", "intent": "greeting_smalltalk", "slots": {}, "language": "english"}
-{"text": "hello how are you", "intent": "greeting_smalltalk", "slots": {}, "language": "english"}
 {"text": "thanks a lot bye", "intent": "greeting_smalltalk", "slots": {}, "language": "english"}
 {"text": "haan bhaiya sab badhiya", "intent": "greeting_smalltalk", "slots": {}, "language": "hinglish"}
 {"text": "ok thank you", "intent": "greeting_smalltalk", "slots": {}, "language": "english"}

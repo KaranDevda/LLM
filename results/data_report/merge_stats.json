@@ -1,37 +1,37 @@
 {
-  "before": 392,
-  "after_dedupe": 391,
+  "before": 652,
+  "after_dedupe": 651,
   "dedupe_dropped": {
     "exact_duplicate": 1
   },
-  "leak_removed": 5,
+  "leak_removed": 3,
   "leak_check_clean": true,
   "per_intent": {
     "order_status": 67,
-    "cancel_order": 65,
-    "refund_status": 56,
-    "return_request": 30,
+    "cancel_order": 61,
+    "refund_status": 52,
+    "return_request": 27,
     "payment_issue": 23,
-    "complaint": 34,
+    "complaint": 30,
     "talk_to_human": 30,
-    "update_details": 17,
-    "product_query": 16,
-    "callback_request": 17,
-    "greeting_smalltalk": 15,
-    "out_of_scope": 16
+    "update_details": 100,
+    "product_query": 69,
+    "callback_request": 90,
+    "greeting_smalltalk": 65,
+    "out_of_scope": 34
   },
   "intents_below_min_for_train": {
     "order_status": 67,
-    "cancel_order": 65,
-    "refund_status": 56,
-    "return_request": 30,
+    "cancel_order": 61,
+    "refund_status": 52,
+    "return_request": 27,
     "payment_issue": 23,
-    "complaint": 34,
+    "complaint": 30,
     "talk_to_human": 30,
-    "update_details": 17,
-    "product_query": 16,
-    "callback_request": 17,
-    "greeting_smalltalk": 15,
-    "out_of_scope": 16
+    "update_details": 100,
+    "product_query": 69,
+    "callback_request": 90,
+    "greeting_smalltalk": 65,
+    "out_of_scope": 34
   }
 }

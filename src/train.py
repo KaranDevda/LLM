@@ -32,6 +32,7 @@ VAL_RE = re.compile(r"Iter (\d+): Val loss ([\d.]+)")
 PEAK_RE = re.compile(r"Peak mem ([\d.]+) GB")
 TOKS_RE = re.compile(r"Tokens/sec ([\d.]+)")
 ITS_RE = re.compile(r"It/sec ([\d.]+)")
+FOOTPRINT_RE = re.compile(r"^\s*(\d+)\s+peak memory footprint", re.M)  # macOS `/usr/bin/time -l`, bytes
 
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
@@ -45,7 +46,10 @@ def parse_log(text: str) -> dict[str, Any]:
         train = [(int(i), float(v)) for i, v, _ in NEW_TRAIN_RE.findall(text)]
         val = [(int(i), float(v)) for i, v in NEW_VAL_RE.findall(text)]
         toks = [float(t) for _, _, t in NEW_TRAIN_RE.findall(text)]
-        return {"train": train, "val": val, "peak_mem_gb": None,  # this format prints no peak memory: stay None, never guess
+        # this format prints no peak memory; on macOS train.py wraps the run in `/usr/bin/time -l`, whose
+        # "peak memory footprint" (bytes, includes Metal/GPU allocations) is the measured number. Otherwise None, never guessed.
+        fp = [int(x) for x in FOOTPRINT_RE.findall(text)]
+        return {"train": train, "val": val, "peak_mem_gb": round(max(fp) / 1e9, 2) if fp else None,
                 "avg_tokens_per_sec": sum(toks) / len(toks) if toks else None}
     train = [(int(i), float(v)) for i, v in TRAIN_RE.findall(text)]
     val = [(int(i), float(v)) for i, v in VAL_RE.findall(text)]
@@ -121,6 +125,8 @@ def main() -> None:
         if not (ROOT / cfg["data"] / "train.jsonl").exists():
             raise SystemExit(f"{cfg['data']}/train.jsonl not found. Run `make data` first.")
         cmd = [sys.executable, "-m", "mlx_lm.lora", "-c", str(cfg_path)]
+        if sys.platform == "darwin" and Path("/usr/bin/time").exists():
+            cmd = ["/usr/bin/time", "-l", *cmd]  # adds "peak memory footprint" to the log (macOS)
         print("running:", " ".join(cmd))
         t0 = time.time()
         with log_path.open("w", encoding="utf-8") as log:
@@ -139,8 +145,12 @@ def main() -> None:
     last_iter = parsed["train"][-1][0] if parsed["train"] else None
     plot(parsed, best, run_dir / "loss_curve.png", args.run)
     best_dir, note = pick_checkpoint(adapter_dir, best[0] if best else None, last_iter)
+    def n_lines(path: Path) -> int | None:
+        return sum(1 for line in path.open(encoding="utf-8") if line.strip()) if path.exists() else None
+
     summary = {
         "run": args.run, "config": args.config, "base_model": cfg["model"], "iters": cfg["iters"],
+        "train_examples": n_lines(ROOT / cfg["data"] / "train.jsonl"), "valid_examples": n_lines(ROOT / cfg["data"] / "valid.jsonl"),
         "best_val_iter": best[0] if best else None, "best_val_loss": best[1] if best else None,
         "final_train_loss": parsed["train"][-1][1] if parsed["train"] else None,
         "final_val_loss": parsed["val"][-1][1] if parsed["val"] else None,

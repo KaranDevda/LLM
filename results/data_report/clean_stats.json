@@ -1,10 +1,10 @@
 {
-  "raw_synthetic": 372,
+  "raw_synthetic": 1129,
   "schema_invalid": 0,
-  "kept": 307,
+  "kept": 889,
   "dropped": {
-    "exact_duplicate": 47,
-    "copies_reference": 5,
-    "near_duplicate": 13
+    "exact_duplicate": 156,
+    "copies_reference": 50,
+    "near_duplicate": 34
   }
 }

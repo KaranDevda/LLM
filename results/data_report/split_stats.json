@@ -1,0 +1,11 @@
+{
+  "train": 570,
+  "valid": 78,
+  "valid_frac": 0.12,
+  "max_per_intent": null,
+  "seed": 42,
+  "subsets": {
+    "150": 150,
+    "300": 300
+  }
+}

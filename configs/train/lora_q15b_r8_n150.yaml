@@ -1,0 +1,23 @@
+# FT4: 150 training examples (stratified subset; FT1 otherwise)
+# iters = ~2 epochs over 150 training examples (2 x 150 / batch 4, rounded to a multiple of 50)
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit   # 4-bit base = QLoRA
+train: true
+data: data/final_n150
+fine_tune_type: lora
+num_layers: 16                  # how many top layers get LoRA adapters
+batch_size: 4
+iters: 100
+learning_rate: 1e-4
+max_seq_length: 256
+mask_prompt: true
+grad_checkpoint: false          # set true if you run out of memory
+steps_per_report: 25
+steps_per_eval: 50
+val_batches: -1                 # the whole validation split every time
+save_every: 50                  # = steps_per_eval, so every evaluated iteration has a checkpoint
+adapter_path: adapters/q15b_r8_n150
+seed: 42
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05

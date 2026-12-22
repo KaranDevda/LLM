@@ -51,12 +51,15 @@ def main() -> None:
     label_check = json.loads(lc_path.read_text()) if lc_path.exists() else None
     merge_path = OUT / "merge_stats.json"
     merge_stats = json.loads(merge_path.read_text()) if merge_path.exists() else None
+    split_path = OUT / "split_stats.json"
+    split_stats = json.loads(split_path.read_text()) if split_path.exists() else None
 
     rng = random.Random(0)
     md = ["# Dataset report", "", "## Counts per intent and split", md_table(intent_df), "", "## Counts per language and split",
           md_table(lang_df), "", md_table(lang_share), "", "## Sources", "```", json.dumps(sources, indent=2), "```", ""]
-    md += ["## Label check (Haiku blind re-label)", "```", json.dumps(label_check, indent=2) if label_check else "not run yet", "```", ""]
+    md += ["## Label check (blind re-label by a second, larger local model; disagreements dropped)", "```", json.dumps(label_check, indent=2) if label_check else "not run yet", "```", ""]
     md += ["## Leak check / cleaning", "```", json.dumps(merge_stats, indent=2) if merge_stats else "not run yet", "```", ""]
+    md += ["## Split (stratified; FT4 subsets)", "```", json.dumps(split_stats, indent=2) if split_stats else "not run yet", "```", ""]
     for s, rows in splits.items():
         md += [f"## 10 random examples: {s}", ""]
         for r in rng.sample(rows, min(10, len(rows))):

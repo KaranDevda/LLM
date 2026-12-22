@@ -84,10 +84,15 @@ def cmd_apply(auto_drop: bool = False) -> None:
     if blank:
         raise SystemExit(f"{len(blank)} disagreements have no valid decision (keep|fix|drop). Review every one first.")
     decisions = {r["id"]: r for r in rows}
-    out, counts = [], {"keep": 0, "fix": 0, "drop": 0}
+    # The checker could not label some records (its reply was not valid JSON). With auto-drop there is no human
+    # to look at them, so they are dropped too: only records BOTH models agree on survive.
+    labelled = {r["id"] for r in read_jsonl(LABELS)} if LABELS.exists() else set()
+    out, counts = [], {"keep": 0, "fix": 0, "drop": 0, "unlabelled_dropped": 0}
     for rec in read_jsonl(SRC):
         d = decisions.get(rec["id"])
-        if d is None or d["decision"] == "keep":
+        if auto_drop and d is None and rec["id"] not in labelled:
+            counts["unlabelled_dropped"] += 1
+        elif d is None or d["decision"] == "keep":
             out.append(rec)
             counts["keep"] += d is not None
         elif d["decision"] == "fix":

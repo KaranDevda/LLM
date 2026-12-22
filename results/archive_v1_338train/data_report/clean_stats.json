@@ -1,0 +1,10 @@
+{
+  "raw_synthetic": 372,
+  "schema_invalid": 0,
+  "kept": 307,
+  "dropped": {
+    "exact_duplicate": 47,
+    "copies_reference": 5,
+    "near_duplicate": 13
+  }
+}

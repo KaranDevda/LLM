@@ -1,0 +1,8 @@
+ft1_q15b_r8:lora_q15b_r8
+ft2_lr5e-5:lora_q15b_r8_lr5e-5
+ft2_lr2e-4:lora_q15b_r8_lr2e-4
+ft3_r4:lora_q15b_r4
+ft3_r16:lora_q15b_r16
+ft4_n150:lora_q15b_r8_n150
+ft4_n300:lora_q15b_r8_n300
+ft5_nomask:lora_q15b_r8_nomask
